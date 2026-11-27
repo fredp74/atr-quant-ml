@@ -1,0 +1,25 @@
+project:
+  name: ATR Quant ML
+  experiment: "001"
+
+predictions:
+  directory: artifacts/lstm_sp500
+
+market:
+  symbol: SPY
+  start: "1993-01-01"
+  end: "2026-11-27"
+  interval: "1d"
+
+strategy:
+  long_threshold: 0.60
+  short_threshold: 0.40
+  allow_short: false
+
+execution:
+  commission_bps: 5
+  slippage_bps: 2
+  initial_capital: 100000
+
+artifacts:
+  directory: artifacts/backtest_001
