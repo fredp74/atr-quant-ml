@@ -1,5 +1,6 @@
 """Evaluate out-of-sample model predictions on SPY."""
 
+import argparse
 from pathlib import Path
 
 import matplotlib
@@ -16,8 +17,17 @@ from atr_quant_ml.backtesting import run_backtest
 
 def main():
 
+    parser = argparse.ArgumentParser()
+
+    parser.add_argument(
+        "--config",
+        default="configs/backtest.yaml",
+    )
+
+    args = parser.parse_args()
+
     with open(
-        "configs/backtest.yaml", encoding="utf-8"
+        args.config, encoding="utf-8"
     ) as file:
         cfg = yaml.safe_load(file)
 
@@ -145,7 +155,7 @@ def main():
 
     fig.text(
         0.01, 0.01,
-        "AlgoTradingResearch | Experiment 001 | "
+        f"AlgoTradingResearch | Experiment {cfg['project']['experiment']} | "
         "Research simulation, net of modeled costs",
         fontsize=9,
         color="#94a3b8",
