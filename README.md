@@ -1,5 +1,7 @@
 # ATR Quant ML
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 [![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?logo=pytorch&logoColor=white)](https://pytorch.org/)
 ![Tests](https://img.shields.io/badge/tests-150%20passed-brightgreen)
@@ -447,9 +449,9 @@ not a validated production trading system.
 
 ## License
 
-No standalone license file is currently included.
+ATR Quant ML is released under the MIT License.
 
-No open-source license is implied by repository availability.
+See [LICENSE](LICENSE) for details.
 
 ## Disclaimer
 
