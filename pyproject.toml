@@ -1,0 +1,66 @@
+[build-system]
+requires = ["setuptools>=75", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "atr-quant-ml"
+version = "0.1.0"
+description = "Quantitative Machine Learning Framework for Financial Markets"
+readme = "README.md"
+requires-python = ">=3.12"
+authors = [
+    {name = "AlgoTradingResearch"}
+]
+keywords = [
+    "quantitative-finance",
+    "algorithmic-trading",
+    "machine-learning",
+    "deep-learning",
+    "lstm",
+    "financial-markets"
+]
+
+dependencies = [
+    "numpy>=2.0",
+    "pandas>=2.2",
+    "scipy>=1.13",
+    "scikit-learn>=1.5",
+    "torch>=2.6",
+    "yfinance>=0.2.54",
+    "pyyaml>=6.0",
+    "joblib>=1.4"
+]
+
+[project.optional-dependencies]
+research = [
+    "optuna",
+    "matplotlib",
+    "pyarrow",
+    "duckdb"
+]
+api = [
+    "fastapi",
+    "uvicorn"
+]
+dev = [
+    "pytest",
+    "pytest-cov",
+    "ruff",
+    "build"
+]
+
+[project.urls]
+Homepage = "https://algotradingresearch.com/"
+Repository = "https://github.com/fredp74/atr-quant-ml"
+Documentation = "https://algotradingresearch.com/atr-quant-ml/"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v"
+
+[tool.ruff]
+line-length = 88
+target-version = "py312"

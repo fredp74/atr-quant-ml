@@ -1,0 +1,47 @@
+project:
+  name: ATR Quant ML
+  version: 0.1.0
+  seed: 42
+
+data:
+  symbol: "^GSPC"
+  start: "1980-01-01"
+  interval: "1d"
+
+features:
+  method: stanford
+  sessions_per_week: 5
+  scaling: standard
+
+target:
+  type: binary_direction
+  horizon: 21
+
+model:
+  type: lstm
+  input_size: 69
+  hidden_size: 64
+  num_layers: 2
+  dropout: 0.2
+  sequence_length: 60
+
+training:
+  device: cpu
+  epochs: 30
+  batch_size: 64
+  learning_rate: 0.001
+  patience: 5
+
+validation:
+  method: purged_walk_forward
+  n_splits: 5
+  test_size: 0.10
+
+signals:
+  long_threshold: 0.60
+  short_threshold: 0.40
+
+backtesting:
+  initial_capital: 100000
+  commission_bps: 5
+  slippage_bps: 2
