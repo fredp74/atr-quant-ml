@@ -1,0 +1,9 @@
+# ATR Quant ML - BUILD 015
+# Tested API and integration dependencies
+fastapi==0.165.0
+uvicorn==0.54.0
+pydantic==2.14.4
+starlette==1.10.0
+httpx==0.29.0
+anyio==4.16.0
+pytest==9.2.0

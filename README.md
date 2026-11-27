@@ -4,14 +4,20 @@
 
 [![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?logo=pytorch&logoColor=white)](https://pytorch.org/)
-![Tests](https://img.shields.io/badge/tests-1173%20passed-brightgreen)
-![Build](https://img.shields.io/badge/build-014-blue)
+![Tests](https://img.shields.io/badge/tests-2011%20passed-brightgreen)
+![Build](https://img.shields.io/badge/build-015-blue)
 ![Status](https://img.shields.io/badge/status-research-orange)
+![API](https://img.shields.io/badge/REST%20API-v1-blue)
+![API Coverage](https://img.shields.io/badge/API%20coverage-100%25-brightgreen)
+[![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
 
 A quantitative machine learning research framework for algorithmic
 trading, combining financial feature engineering, recurrent neural
 networks, walk-forward validation, realistic backtesting and
 statistical robustness analysis.
+
+The framework includes a versioned, read-only REST API
+for accessing archived scientific research results.
 
 Developed as part of the AlgoTradingResearch ecosystem.
 
@@ -77,6 +83,19 @@ and statistically defensible economic advantage.
 - Cross-experiment data integrity validation
 - Parallel research execution
 - Reproducible research archives
+
+### Research API
+
+- Versioned REST API implemented with FastAPI.
+- Explicit research experiment registry.
+- Paginated access to archived scientific datasets.
+- Economic metrics and statistical inference endpoints.
+- Original research PNG chart delivery.
+- SHA-256 resource integrity verification.
+- OpenAPI 3.1 machine-readable contract.
+- Swagger UI and ReDoc documentation.
+- Python HTTPX integration client.
+- Localhost-oriented, read-only research architecture.
 
 ## Installation
 
@@ -158,6 +177,36 @@ and backtesting artifacts to be available locally.
 
 Archived research results are available under `docs/research/`
 without rerunning the complete training pipeline.
+
+### Research API Quickstart
+
+Install the tested API dependencies:
+
+```bash
+python -m pip install -r requirements-api.txt
+python -m pip check
+```
+
+Start the local research service from the repository root:
+
+```bash
+python -m uvicorn atr_quant_ml.api.app:create_app --factory --host 127.0.0.1 --port 8000
+```
+
+Open the interactive documentation:
+
+- [Swagger UI](http://127.0.0.1:8000/docs)
+- [ReDoc](http://127.0.0.1:8000/redoc)
+- [Service Health](http://127.0.0.1:8000/health)
+
+With the server running, execute the integration example
+from a second terminal with the virtual environment activated:
+
+```bash
+python docs/api/examples.py
+```
+
+See the complete [Research API Integration Guide](docs/api/).
 
 ## Pipeline Overview
 
@@ -825,6 +874,154 @@ provenance has not been independently verified.
 
 ---
 
+## Research API and Integration - BUILD 015
+
+BUILD 015 completes the original software development
+roadmap with a read-only research integration layer.
+
+The API exposes archived scientific results without
+retraining models, recalculating experiments or modifying
+historical research archives.
+
+### Research API Inventory
+
+| Resource | Inventory |
+|---|---:|
+| API version | v1 |
+| Registered research experiments | 5 |
+| Documented REST endpoints | 11 |
+| CSV datasets | 33 |
+| Dataset rows | 14,475 |
+| Original PNG research charts | 67 |
+| Registered JSON metadata resources | 12 |
+| Archive manifest entries | 156 |
+
+### API Architecture
+
+```mermaid
+flowchart TD
+    A[Research Applications] --> B[FastAPI REST API]
+    B --> C[Request Validation and Security]
+    C --> D[Research Experiment Registry]
+    D --> E[Archive Repository]
+    E --> F[SHA-256 Integrity Verification]
+    F --> G[Frozen Research Archives]
+```
+
+The API requires no database.
+
+Scientific results remain stored in their original
+research archives.
+
+### Research Registry
+
+| Experiment | Research scope |
+|---|---|
+| EXP003-ROBUSTNESS | Statistical robustness |
+| EXP004 | Signal optimization |
+| EXP005 | Market regime analysis |
+| EXP006 | Portfolio allocation |
+| EXP007 | Reserved historical holdout |
+
+### REST Endpoints
+
+All documented endpoints use GET.
+
+| Endpoint | Description |
+|---|---|
+| `/health` | Application liveness |
+| `/api/v1/version` | Service version |
+| `/api/v1/experiments` | Research catalog |
+| `/api/v1/experiments/{id}` | Experiment details |
+| `/api/v1/experiments/{id}/datasets` | Dataset catalog |
+| `/api/v1/experiments/{id}/datasets/{name}` | Paginated dataset |
+| `/api/v1/experiments/{id}/metrics` | Economic metrics |
+| `/api/v1/experiments/{id}/statistics` | Statistical results |
+| `/api/v1/experiments/{id}/charts` | Chart catalog |
+| `/api/v1/experiments/{id}/charts/{name}` | Original PNG chart |
+| `/api/v1/experiments/{id}/integrity` | Archive integrity |
+
+### Python Integration
+
+With the local research API running:
+
+```python
+import httpx
+
+with httpx.Client(
+    base_url="http://127.0.0.1:8000",
+    timeout=30,
+    trust_env=False,
+) as client:
+    response = client.get(
+        "/api/v1/experiments/EXP007/metrics"
+    )
+    response.raise_for_status()
+    print(response.json())
+```
+
+The complete integration client supports experiment
+discovery, dataset pagination, statistical results,
+integrity reporting and PNG checksum verification.
+
+### Security and Scientific Integrity
+
+The API uses explicit resource allowlists, path validation,
+SHA-256 verification and sanitized error responses.
+
+It is designed for local research integration and does not
+provide authentication, TLS termination or rate limiting.
+
+Public deployment requires a separate security review.
+
+SHA-256 verification establishes consistency against local
+manifests, not publisher authenticity or original data
+provenance.
+
+The legacy EXP003 robustness archive retains one uncovered
+`.gitattributes` file.
+
+The API does not provide live trading, order execution,
+investment recommendations or prospective validation.
+
+### Software Quality
+
+| Quality indicator | Result |
+|---|---:|
+| Historical regression tests passed | 1,173 |
+| API tests passed | 838 |
+| Global tests passed | 2,011 |
+| HTTP integration tests passed | 44 |
+| Security tests passed | 48 |
+| Documentation tests passed | 46 |
+| API statement coverage | 609/609 (100%) |
+| API branch coverage | 136/136 (100%) |
+| SHA-256 entries verified | 238/238 |
+| Failed tests | 0 |
+
+The final quality gate was executed on Windows with
+Python 3.13.14.
+
+All 33 datasets and 67 PNG charts were audited through
+a running local Uvicorn server.
+
+One symbolic link test was skipped and one dependency
+deprecation warning remains.
+
+Coverage applies to the API modules and does not
+constitute a security certification.
+
+### Integration Documentation
+
+- [Research API Integration Guide](docs/api/)
+- [OpenAPI Contract](docs/api/openapi.json)
+- [Python Integration Client](docs/api/examples.py)
+- [Frozen API Specification](docs/protocols/BUILD015_api_specification.md)
+- [Specification Integrity](docs/protocols/BUILD015_api_specification.sha256)
+- [Tested API Dependencies](requirements-api.txt)
+
+---
+
 ## Repository Structure
 
 ```text
@@ -832,6 +1029,11 @@ atr-quant-ml/
 ├── configs/
 ├── data/
 ├── docs/
+│   ├── api/
+│   │   ├── README.md
+│   │   ├── examples.py
+│   │   └── openapi.json
+│   ├── protocols/
 │   └── research/
 │       ├── cost_sensitivity/
 │       ├── data_integrity/
@@ -845,11 +1047,13 @@ atr-quant-ml/
 ├── scripts/
 ├── src/
 │   └── atr_quant_ml/
+│       ├── api/
 │       ├── backtesting/
 │       ├── risk/
 │       └── regimes/
 ├── tests/
 ├── CHANGELOG.md
+├── requirements-api.txt
 ├── pyproject.toml
 └── README.md
 ```
@@ -875,10 +1079,13 @@ methodological decisions and reproducible visualizations.
 | 012 | Market Regime Analysis | Completed |
 | 013 | Walk-Forward Portfolio Allocation | Completed |
 | 014 | Independent Final Holdout Validation | Completed |
-| 015 | Research API and Integration | Planned |
+| 015 | Research API and Integration | Completed |
 
-The next research stage is BUILD 015 - Research API
-and Integration.
+The original BUILD 001-015 software development roadmap
+has been implemented and validated.
+
+Software completion does not imply scientific validation
+of a profitable trading strategy.
 
 The final historical holdout has been evaluated.
 Prospective validation remains outstanding.
@@ -901,7 +1108,14 @@ The framework emphasizes:
 
 | Quality indicator | Result |
 |---|---|
-| Automated tests | 1173 passed |
+| Automated tests | 2,011 passed |
+| API tests | 838 passed |
+| API statement coverage | 100% |
+| API branch coverage | 100% |
+| API endpoints | 11 |
+| Registered research datasets | 33 |
+| Registered research charts | 67 |
+| Final quality gate checksums | 238/238 |
 | Dependency validation | Passed |
 | EXP005 bootstrap configurations | 6/6 |
 | EXP005 archived research charts | 24 |
@@ -919,6 +1133,15 @@ The framework emphasizes:
 
 Reference research environment: NucBox M7, Windows,
 Python and parallel NumPy-based statistical processing.
+
+Full end-to-end reproduction requires the original
+market data and upstream experiment artifacts.
+
+Some historical implementation checksums reference
+local artifacts not included in the repository.
+
+The tested API dependency versions are not a complete
+transitive dependency lock.
 
 ## Known Limitations
 
