@@ -1,0 +1,220 @@
+project:
+  name: ATR Quant ML
+  organization: AlgoTradingResearch
+  build: '012'
+  experiment: EXP005
+  source_experiment: EXP004
+  seed: 42
+data:
+  reference: artifacts/signal_optimization/EXP004/research_dataset.csv
+  expected_sha256: d28f5d31e19704db06f84c91b18e80b766b13f9badc75b4ad35c11ae5904b2e1
+  expected_observations: 7332
+  expected_start: '1993-02-01'
+  expected_end: '2022-03-11'
+  date_column: Date
+  source_date_column: source_date
+  return_column: asset_return
+  probability_column: probability
+  fold_column: fold
+  return_alignment: open_to_next_open
+  information_lag: 2
+  initial_index_value: 100.0
+trend:
+  moving_average_window: 200
+  neutral_band: 0.02
+volatility:
+  rolling_window: 21
+  periods_per_year: 252
+  low_threshold: 0.15
+  high_threshold: 0.25
+  ddof: 1
+drawdown:
+  correction_threshold: 0.1
+  stress_threshold: 0.2
+research:
+  validation_folds:
+  - 2
+  - 3
+  - 4
+  - 5
+  minimum_regime_observations: 100
+  model_retraining: false
+  final_holdout_used: false
+  portfolio_optimization: false
+  new_market_download: false
+  inference_scope: exploratory
+artifacts:
+  directory: artifacts/market_regimes/EXP005
+predictive:
+  source_experiment: EXP003
+  directory: artifacts/lstm_sp500_exp003
+  models:
+  - majority
+  - historical
+  - logistic
+  - lstm
+  prediction_folds:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  expected_fold_observations: 1706
+  expected_archive_observations: 8530
+  expected_validation_observations: 6824
+  expected_source_start: '1995-02-02'
+  expected_source_end: '2022-03-10'
+  target_column: target
+  forward_return_column: forward_return
+  target_symbol: ^GSPC
+  target_horizon: 21
+  classification_threshold: 0.5
+  probability_tolerance: 1.0e-10
+  label_maturity_verification: source_code_only
+  expected_sha256:
+    fold_1: d76ae14a38266963045001d6b9756fe58ca0a157ad14f820d6104d8d5b723d48
+    fold_2: 92e44681e36b21a5a762bbf07b3f93e45439e42b9b4cb90045a5f0947c196a3b
+    fold_3: d7090cf74df9991333f9c375148353820dc7ae646c2855d977b67845066bb3d3
+    fold_4: c956facf55433c0425e91e395517095d0b28745ed41bda20262ba89c4f353409
+    fold_5: 4396c50f2e174683d428b65fefd3b873aaf181a1082deecaf191f477faa15f61
+calibration:
+  models:
+  - historical
+  - logistic
+  - lstm
+  reference_model: historical
+  n_bins: 10
+  binning_method: equal_width
+  log_loss_epsilon: 1.0e-15
+  recalibration: false
+economic:
+  source_experiment: EXP004
+  directory: artifacts/signal_benchmarks/EXP004
+  strategies:
+  - exp004
+  - exp003_baseline
+  - buy_and_hold
+  - passive_25
+  - passive_50
+  - passive_75
+  - exposure_matched
+  - volatility_matched
+  - walk_forward_ex_ante
+  expected_observations: 6824
+  expected_start: '1995-02-03'
+  expected_end: '2022-03-11'
+  commission_bps: 5.0
+  slippage_bps: 2.0
+  initial_capital: 100000.0
+  periods_per_year: 252
+  risk_free_rate: 0.0
+  ddof: 0
+  numeric_tolerance: 1.0e-12
+  terminal_liquidation: true
+  expected_sha256:
+    benchmark_deltas.csv: d82b47da70881e7ac5b31b997ec9a84141a177acdf42b6ff0edb089a6aae0961
+    buy_and_hold_daily.csv: 3e06ebe771a2b931037d34547c6bd440cdb7883e235e2e43a09e87f78c7b5b1b
+    ex_ante_allocations.csv: 5f023f514bf8706b0b7e7ba39e676cd17c01b1446ca4868bb1b495d6f8002f38
+    exp003_baseline_daily.csv: 79da77bf97725512693ee57c03c26012218785582e5d1701bcc78661328f4b0f
+    exp004_daily.csv: 2265e203d8d0114a6b11b15f2eab33556c1187a9a8afb30b1c9609180d62f27b
+    exposure_matched_daily.csv: 1ff352af70ec359427a98858181b5c6da6d3fcc435bfebd889bb111f65057537
+    paired_daily_returns.csv: 9d3a984e879b416fbcfc8c2f7885d3f73bb91173a79a6ad867f2123b716d4478
+    passive_25_daily.csv: f942baca00e94c48d3503d856e91ea28fa76a5cd7e103ebdc06fdce225430c7c
+    passive_50_daily.csv: b44f453a3acc2a966ed0ff816af39808b52612dcd62ddb00639bd23c72da95ae
+    passive_75_daily.csv: 431270dc4f512cb1355d13f5e6fe4be9a6e4a7573da25fe6430c30ffe3b51878
+    performance_summary.csv: b635136876f484aa4e82fd17fcfa3161946899eb1c4a732e42084013934f8172
+    research_metadata.json: 3ac32f543b078f545cbaca0811c83d1a6af5fd8ed0b0e0691f5249d2a543daee
+    volatility_matched_daily.csv: 66bf595b8d685bd125a408119552ca2de4db25f5b572adf3b2646148d57564d9
+    walk_forward_ex_ante_daily.csv: 8cefeb817ed0cfb39b9c21c920ee3e72f3fde4568496a57e0d16fcabe1a6e0ba
+statistical_robustness:
+  source_experiment: EXP005
+  active_strategy: exp004
+  benchmarks:
+  - exp003_baseline
+  - buy_and_hold
+  - passive_25
+  - passive_50
+  - passive_75
+  - exposure_matched
+  - volatility_matched
+  - walk_forward_ex_ante
+  validation_folds:
+  - 2
+  - 3
+  - 4
+  - 5
+  dimensions:
+  - trend_regime
+  - volatility_regime
+  - drawdown_regime
+  - composite_regime
+  minimum_regime_observations: 100
+  expected_observations: 6824
+  expected_eligible_regimes: 22
+  expected_eligible_composite_regimes: 13
+  methods:
+  - moving
+  - stationary
+  block_sizes:
+  - 21
+  - 63
+  - 126
+  primary_method: stationary
+  primary_block_size: 63
+  replications: 10000
+  batch_size: 128
+  seed: 42
+  confidence_level: 0.95
+  significance_level: 0.05
+  periods_per_year: 252
+  risk_free_rate: 0.0
+  ddof: 0
+  metrics:
+  - annualized_mean_return_delta
+  - conditional_sharpe_delta
+  - mean_daily_log_return_delta
+  bootstrap:
+    resampling_scope: full_chronological_sample
+    joint_strategy_resampling: true
+    joint_regime_resampling: true
+    common_indices_across_comparisons: true
+    moving_block_circular: false
+    stationary_block_circular: true
+    stationary_block_distribution: geometric
+    preserve_archived_net_returns: true
+    recalculate_transaction_costs: false
+    recalculate_positions: false
+    recalculate_regime_labels: false
+    allow_blocks_across_fold_boundaries: true
+  inference:
+    confidence_interval: percentile
+    p_value_method: centered_bootstrap
+    alternative: two_sided
+    finite_sample_p_value_correction: true
+    invalid_replication_policy: strict
+    undefined_sharpe_policy: nan
+    multiple_testing_method: holm
+    primary_family: all_regimes_benchmarks_metrics
+    secondary_family: per_configuration
+    retain_untestable_hypotheses_in_family: true
+    untestable_adjustment_placeholder: 1.0
+    simultaneous_confidence_intervals: false
+  stability:
+    leave_one_fold_out: true
+    leave_one_fold_out_inference: false
+    report_fold_observations: true
+    report_fold_exposure: true
+    report_fold_log_return_contribution: true
+    focus_regime: bear|medium|stress
+  expected_primary_hypotheses: 528
+  expected_total_evaluations: 3168
+  expected_bootstrap_trajectories: 60000
+  model_retraining: false
+  strategy_recalculation: false
+  portfolio_optimization: false
+  new_market_download: false
+  final_holdout_used: false
+  inference_scope: exploratory
+  protocol_frozen_before_bootstrap: true
+  independent_confirmation: false
+  artifacts_directory: artifacts/market_regimes/EXP005/statistical_robustness

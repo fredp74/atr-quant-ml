@@ -4,8 +4,8 @@
 
 [![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?logo=pytorch&logoColor=white)](https://pytorch.org/)
-![Tests](https://img.shields.io/badge/tests-1159%20passed-brightgreen)
-![Build](https://img.shields.io/badge/build-013-blue)
+![Tests](https://img.shields.io/badge/tests-1173%20passed-brightgreen)
+![Build](https://img.shields.io/badge/build-014-blue)
 ![Status](https://img.shields.io/badge/status-research-orange)
 
 A quantitative machine learning research framework for algorithmic
@@ -177,9 +177,9 @@ flowchart TD
     K --> L[Research Reports]
 ```
 
-The final holdout remains reserved for independent evaluation
-after the research methodology and strategy parameters have
-been finalized.
+EXP007 evaluates a reserved historical holdout after freezing
+the research protocol, model and allocation strategy.
+This is not prospective validation.
 
 ## Market Data
 
@@ -213,6 +213,7 @@ and more compact neural network architectures.
 | EXP004 | Signal Optimization | Walk-forward execution policy selection |
 | EXP005 | Market Regime Analysis | Conditional predictive and economic research |
 | EXP006 | Portfolio Allocation | Adaptive walk-forward market allocation |
+| EXP007 | Final Holdout | Frozen model and regime allocation evaluation |
 
 ### Predictive Performance
 
@@ -678,6 +679,152 @@ EXP006 remains exploratory historical research.
 
 ---
 
+## Reserved Historical Holdout Validation - EXP007
+
+BUILD 014 evaluates a frozen predictive model and portfolio
+allocation strategy on a reserved historical holdout.
+
+### Research Design
+
+| Parameter | Result |
+|---|---:|
+| Holdout start boundary | 2022-05-01 |
+| First prediction | 2022-05-02 |
+| Final observed session | 2026-11-25 |
+| Prediction observations | 1,148 |
+| Matured prediction labels | 1,127 |
+| Economic observations | 1,146 |
+| Economic portfolios | 8 |
+| Transaction costs | 7 bps |
+| Allocation candidates | 21 |
+| Frozen candidate | A04_balanced |
+| Holdout model retraining | No |
+| Holdout strategy reselection | No |
+
+The protocol, model and allocation selection were frozen
+before the final holdout evaluation.
+
+A06 Frozen uses a trend-regime allocation selected once
+from the archived development period.
+
+| Market regime | Allocation |
+|---|---:|
+| Bull | 100% |
+| Sideways | 50% |
+| Bear | 25% |
+| Unknown | 0% |
+
+The selected allocation does not use LSTM probabilities.
+
+### Predictive Performance
+
+| Model | Accuracy | Balanced accuracy | ROC AUC | Brier score |
+|---|---:|---:|---:|---:|
+| LSTM | 65.93% | 49.73% | 0.4602 | 0.2317 |
+| Logistic regression | 65.04% | 53.39% | 0.5181 | 0.2287 |
+| Historical probability | 66.28% | 50.00% | 0.5000 | 0.2252 |
+| Majority class | 66.28% | 50.00% | 0.5000 | 0.3372 |
+
+The LSTM does not demonstrate incremental predictive
+value on this holdout.
+
+### Economic Performance
+
+| Metric | A06 Frozen | Buy & Hold |
+|---|---:|---:|
+| Initial capital | $100,000 | $100,000 |
+| Final equity | $162,131 | $179,717 |
+| CAGR | 11.21% | 13.76% |
+| Annualized volatility | 11.62% | 16.98% |
+| Sharpe ratio | 0.9726 | 0.8443 |
+| Sortino ratio | 1.3564 | 1.2200 |
+| Maximum drawdown | -10.48% | -19.77% |
+| Average exposure | 83.66% | 100.00% |
+
+A06 Frozen improves observed Sharpe by approximately 15.19%
+relative to Buy & Hold, while reducing annualized volatility
+and maximum drawdown depth.
+
+Buy & Hold retains a higher annualized return.
+
+### Benchmark Comparison
+
+| Strategy | CAGR | Sharpe ratio |
+|---|---:|---:|
+| EXP003 baseline | -0.77% | 0.0068 |
+| EXP004 | 7.24% | 0.5562 |
+| A06 Frozen | 11.21% | 0.9726 |
+| Buy & Hold | 13.76% | 0.8443 |
+| Passive 25% | 3.53% | 0.8385 |
+| Passive 50% | 7.01% | 0.8405 |
+| Passive 75% | 10.42% | 0.8424 |
+| Development Exposure Matched | 10.90% | 0.8427 |
+
+### Statistical Robustness
+
+| Parameter | Result |
+|---|---:|
+| Bootstrap method | Stationary |
+| Mean block length | 63 sessions |
+| Paired bootstrap replications | 50,000 |
+| Primary hypotheses | 7 |
+| Testable hypotheses | 7 |
+| Invalid replications | 0 |
+| Significant adjusted hypotheses | 1 |
+| Primary objective achieved | No |
+
+| Benchmark | Sharpe difference | Holm p-value |
+|---|---:|---:|
+| EXP003 baseline | +0.9658 | 0.022120 |
+| EXP004 | +0.4164 | 0.931301 |
+| Buy & Hold | +0.1283 | 1.000000 |
+| Passive 25% | +0.1341 | 1.000000 |
+| Passive 50% | +0.1321 | 1.000000 |
+| Passive 75% | +0.1302 | 1.000000 |
+| Development Exposure Matched | +0.1299 | 1.000000 |
+
+Statistical superiority is established only against EXP003
+under the specified bootstrap testing procedure.
+
+The primary objective of demonstrating Sharpe superiority
+over both Buy & Hold and the development exposure-matched
+benchmark was not achieved.
+
+### Scientific Conclusion
+
+The frozen regime-based allocation exhibits favorable
+descriptive risk-adjusted performance.
+
+However, statistically significant superiority over passive
+benchmarks and incremental LSTM predictive value have not
+been established.
+
+EXP007 is a retrospectively reserved historical holdout,
+not prospective validation. Original historical data
+provenance has not been independently verified.
+
+### EXP007 Executive Research Dashboard
+
+![EXP007 Executive Research Dashboard](docs/research/final_holdout/charts/EXP007_01_executive_summary.png)
+
+### EXP007 Portfolio Equity Curves
+
+![EXP007 Equity Curves](docs/research/final_holdout/charts/EXP007_02_equity_curves.png)
+
+### Research Documentation
+
+- [EXP007 Research Archive](docs/research/final_holdout/)
+- [Scientific Findings](docs/research/final_holdout/scientific_findings.md)
+- [Frozen Research Protocol](docs/protocols/EXP007_research_protocol.md)
+- [Portfolio Metrics](docs/research/final_holdout/evaluation/portfolio_metrics.csv)
+- [Predictive Metrics](docs/research/final_holdout/evaluation/predictive_metrics.csv)
+- [Primary Hypothesis Tests](docs/research/final_holdout/evaluation/primary_hypothesis_tests.csv)
+- [Paired Net Returns](docs/research/final_holdout/evaluation/paired_net_returns.csv)
+- [Research Charts](docs/research/final_holdout/charts/)
+- [Archive Integrity](docs/research/final_holdout/SHA256SUMS.txt)
+
+---
+
 ## Repository Structure
 
 ```text
@@ -691,7 +838,8 @@ atr-quant-ml/
 │       ├── statistical_robustness/
 │       ├── signal_optimization/
 │       ├── market_regimes/
-│       └── portfolio_allocation/
+│       ├── portfolio_allocation/
+│       └── final_holdout/
 ├── examples/
 ├── notebooks/
 ├── scripts/
@@ -726,14 +874,14 @@ methodological decisions and reproducible visualizations.
 | 011 | Turnover Reduction and Signal Hysteresis | Completed |
 | 012 | Market Regime Analysis | Completed |
 | 013 | Walk-Forward Portfolio Allocation | Completed |
-| 014 | Independent Final Holdout Validation | Planned |
+| 014 | Independent Final Holdout Validation | Completed |
 | 015 | Research API and Integration | Planned |
 
-The next research stage is BUILD 014 - Independent
-Final Holdout Validation.
+The next research stage is BUILD 015 - Research API
+and Integration.
 
-The evaluation protocol and strategy parameters must
-be frozen before accessing the reserved final holdout.
+The final historical holdout has been evaluated.
+Prospective validation remains outstanding.
 
 ## Research Reproducibility
 
@@ -753,7 +901,7 @@ The framework emphasizes:
 
 | Quality indicator | Result |
 |---|---|
-| Automated tests | 1159 passed |
+| Automated tests | 1173 passed |
 | Dependency validation | Passed |
 | EXP005 bootstrap configurations | 6/6 |
 | EXP005 archived research charts | 24 |
@@ -761,7 +909,13 @@ The framework emphasizes:
 | EXP006 bootstrap configurations | 6/6 |
 | EXP006 archived research charts | 12 |
 | EXP006 archive checksums | 36/36 |
-| Final holdout | Reserved |
+| EXP007 bootstrap replications | 50,000 |
+| EXP007 archived research charts | 12 |
+| EXP007 archive checksums | 39/39 |
+| EXP007 frozen implementation checksums | 74/74 |
+| Final historical holdout | Evaluated |
+| Primary scientific objective | Not achieved |
+| Prospective validation | Pending |
 
 Reference research environment: NucBox M7, Windows,
 Python and parallel NumPy-based statistical processing.
@@ -778,7 +932,10 @@ Python and parallel NumPy-based statistical processing.
 - Bootstrap confidence intervals are not simultaneous.
 - Multiple-testing control depends on the experiment's defined hypothesis family.
 - Model selection uncertainty is not fully captured.
-- Independent final holdout validation remains pending.
+- EXP007 is a retrospectively reserved historical holdout.
+- Original historical data provenance is not independently verified.
+- Prospective validation remains pending.
+- Incremental LSTM predictive value is not established.
 
 ATR Quant ML is an exploratory research framework,
 not a validated production trading system.

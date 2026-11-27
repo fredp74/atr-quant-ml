@@ -1,0 +1,58 @@
+project:
+  name: ATR Quant ML
+  organization: AlgoTradingResearch
+  build: "013"
+  experiment: EXP006
+  seed: 42
+
+data:
+  reference: artifacts/signal_optimization/EXP004/research_dataset.csv
+  expected_sha256: d28f5d31e19704db06f84c91b18e80b766b13f9badc75b4ad35c11ae5904b2e1
+  expected_observations: 7332
+  expected_validation_observations: 6824
+  validation_folds: [2, 3, 4, 5]
+  calibration_return_gap: 2
+  information_lag: 2
+
+portfolio:
+  initial_capital: 100000
+  commission_bps: 5
+  slippage_bps: 2
+  cash_annual_rate: 0
+  minimum_allocation: 0
+  maximum_allocation: 1
+  allow_leverage: false
+  allow_short: false
+  liquidate_final: true
+
+risk:
+  rolling_window: 21
+  periods_per_year: 252
+  volatility_floor: 0.01
+  target_volatilities: [0.10, 0.15, 0.20]
+
+candidates:
+  probability_sensitivities: [1, 2, 4]
+  probability_thresholds: [0.50, 0.55, 0.60]
+  regime_profiles:
+    conservative: [0.75, 0.25, 0.0]
+    balanced: [1.0, 0.50, 0.25]
+    moderate: [1.0, 0.75, 0.50]
+  expected_candidates: 21
+
+selection:
+  objective: net_sharpe
+  minimum_mean_exposure: 0.10
+  maximum_mean_exposure: 0.90
+  tie_breakers: [turnover, candidate_id]
+  fallback_allocation: 0.50
+
+research:
+  inference_scope: exploratory
+  model_retraining: false
+  final_holdout_used: false
+  independent_confirmation: false
+  new_market_download: false
+
+artifacts:
+  directory: artifacts/portfolio_allocation/EXP006

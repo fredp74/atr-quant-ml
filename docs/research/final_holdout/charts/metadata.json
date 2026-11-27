@@ -1,0 +1,100 @@
+{
+  "build": "014",
+  "experiment": "EXP007",
+  "charts": 12,
+  "holdout_recalculated": false,
+  "bootstrap_rerun": false,
+  "model_retrained": false,
+  "strategy_reselected": false,
+  "prospective_validation": false,
+  "primary_objective_achieved": false,
+  "source_sha256": {
+    "daily_portfolios.csv": "febe1c082b36be99015b0fde7b67cdb9a1bd2c574f4727b915ce703448986be9",
+    "execution_frame.csv": "6b7db3f9c276aab0717e1aaaa66b6298b0504ffe3e187093f9eb0bb7d107c951",
+    "holdout_gspc_ohlcv.csv": "8e0cefdecabf6b9a1b69d050caee447e2349a7ae0aadf69bcae2d173f63ef613",
+    "holdout_predictions.csv": "a3d21895c7ad0cb476a06a1f98eafd9af595bc67b83a9fd12c5311e352d6e136",
+    "metadata.json": "ea6200820755b327e706ff2311abe6f148a4057a4eb44144d729f4fcf2e2dd8b",
+    "paired_net_returns.csv": "4d39eb8f3b353558cd6bd1ffb09e10af1f9b7d00c7e5584cadc1ee9fb443c983",
+    "portfolio_metrics.csv": "246b8250260bde77155f96f53d3c37d7b61b9e09a1eef7443480b52920fa4f3e",
+    "predictive_metrics.csv": "e3492d43ed199acb12d846d5fa982b662a6407457c3b498fb243b04776fcff14",
+    "primary_hypothesis_tests.csv": "04c56cbc8e1df3c41e813bbcd660c05193d8fbf0410a8e41eb7ec4e2cfb6baf0",
+    "SHA256SUMS.txt": "fba4d15f8703a60629388fa5f49d7e9f1f649899da6c814ab62330144c7e1fdd",
+    "spy_ohlcv.csv": "afb0ace0082f58724b1378c99817da58503b6e2b7975da90aae3752020665a85"
+  },
+  "generator_sha256": "d9acffbe0c8d979ee1b78f25812b29758145ff380ec607c45288b0f8d2d79328",
+  "shared_style_sha256": "d48c5be3421ca34f04ce5cb311b016221231c990687def98cc9105bbec78eeb5",
+  "inventory": [
+    {
+      "number": 1,
+      "filename": "EXP007_01_executive_summary.png",
+      "bytes": 222973,
+      "sha256": "e373333601d3c5d4c7885f3ff36da8305b83d3d5138005d9ece684365a8e5630"
+    },
+    {
+      "number": 2,
+      "filename": "EXP007_02_equity_curves.png",
+      "bytes": 907148,
+      "sha256": "1ca80f472fbf3f8611dc4e2a7fceaf0d2f264f10849c7145ccc2654f527de91d"
+    },
+    {
+      "number": 3,
+      "filename": "EXP007_03_drawdowns.png",
+      "bytes": 1250142,
+      "sha256": "f9057de9352e3b5ca818ef2db556771b4f8a20e5fb933a3a9dceb9e0bd0e6123"
+    },
+    {
+      "number": 4,
+      "filename": "EXP007_04_annualized_return.png",
+      "bytes": 223570,
+      "sha256": "56cbcb4ff156b616ac3e7c849cf46c13f529bfe125c391d9fa303f0519840d05"
+    },
+    {
+      "number": 5,
+      "filename": "EXP007_05_sharpe_ratio.png",
+      "bytes": 229105,
+      "sha256": "dd5f2b3050c2ebcfa9dc332d86cd76609331fba58cc5ff2a99773bbb8f44bd39"
+    },
+    {
+      "number": 6,
+      "filename": "EXP007_06_risk_return_map.png",
+      "bytes": 220364,
+      "sha256": "f137db76c491a633d80da9119cfbd83f3ab1a7b3609142c9791592e8451e236d"
+    },
+    {
+      "number": 7,
+      "filename": "EXP007_07_exposure_and_regimes.png",
+      "bytes": 251757,
+      "sha256": "20f9f9ee9aa709987608b4d4ee8be4f5d5e3c0dad4b289cacbc29d645b901b93"
+    },
+    {
+      "number": 8,
+      "filename": "EXP007_08_turnover_and_costs.png",
+      "bytes": 302410,
+      "sha256": "ed1430a6931b24328ede1e936ce8051325d3919b6b9022175d38f0ca4c1878c7"
+    },
+    {
+      "number": 9,
+      "filename": "EXP007_09_predictive_performance.png",
+      "bytes": 230807,
+      "sha256": "57421259e4c0c6b0e81e3d872fed1738527691471b1f22c25ebb06107bdaefc3"
+    },
+    {
+      "number": 10,
+      "filename": "EXP007_10_probability_calibration.png",
+      "bytes": 370009,
+      "sha256": "a184087f60afb2b8aa7c845e19ae9048978b290c266a00adc97ced9d38fb5ae0"
+    },
+    {
+      "number": 11,
+      "filename": "EXP007_11_bootstrap_intervals.png",
+      "bytes": 224410,
+      "sha256": "d65c8234eae2f990565156e3b3561cc441d57d9cd1548173ed49ce1ebc8dc5bb"
+    },
+    {
+      "number": 12,
+      "filename": "EXP007_12_primary_hypotheses.png",
+      "bytes": 227798,
+      "sha256": "c46d320cb91dff4e41e4d27b3ceb441a9d0cf015b25743d40146509f4344b32c"
+    }
+  ]
+}

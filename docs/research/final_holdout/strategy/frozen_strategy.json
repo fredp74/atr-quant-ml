@@ -1,0 +1,18 @@
+{
+  "build": "014",
+  "experiment": "EXP007",
+  "strategy": "A06_frozen",
+  "selected_candidate_id": "A04_balanced",
+  "fallback": false,
+  "calibration_start": "1993-02-01 00:00:00",
+  "calibration_end": "2022-03-09 00:00:00",
+  "calibration_observations": 7330,
+  "excluded_returns": 2,
+  "candidate_count": 21,
+  "eligible_count": 19,
+  "development_matched_exposure": 0.7855388813096862,
+  "development_dataset_sha256": "d28f5d31e19704db06f84c91b18e80b766b13f9badc75b4ad35c11ae5904b2e1",
+  "candidate_allocations_sha256": "1e91a15c9d6f7240a034a0a1a066251bfd1cdc5bd464e64d90de1c7f2ca22a28",
+  "holdout_accessed": false,
+  "holdout_reselection_allowed": false
+}

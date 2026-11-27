@@ -1,0 +1,68 @@
+project:
+  name: ATR Quant ML
+  organization: AlgoTradingResearch
+  build: '014'
+  experiment: EXP007
+  seed: 42
+data:
+  development_start: '1980-01-01'
+  holdout_start: '2022-05-01'
+  end_exclusive: '2026-11-27'
+  prediction_symbol: ^GSPC
+  execution_symbol: SPY
+  execution_start: '1993-01-01'
+  interval: 1d
+  target_horizon: 21
+  archive_source_data: true
+references:
+  model: configs/lstm_exp003.yaml
+  backtest: configs/backtest_exp003.yaml
+  signal: configs/signal_optimization_exp004.yaml
+  allocation: configs/portfolio_allocation_exp006.yaml
+  development_dataset: artifacts/signal_optimization/EXP004/research_dataset.csv
+  development_sha256: d28f5d31e19704db06f84c91b18e80b766b13f9badc75b4ad35c11ae5904b2e1
+training:
+  inner_validation_size: 0.15
+  freeze_model_before_holdout: true
+  purge_overlapping_labels: true
+  allow_holdout_retraining: false
+allocation:
+  selection_frequency: once
+  selection_source: archived_development
+  allow_holdout_reselection: false
+  information_lag: 2
+portfolio:
+  initial_capital: 100000
+  commission_bps: 5
+  slippage_bps: 2
+  cash_annual_rate: 0
+  allow_leverage: false
+  allow_short: false
+  liquidate_final: true
+statistics:
+  seed: 42
+  replications: 50000
+  method: stationary
+  block_size: 63
+  confidence_level: 0.95
+  significance_level: 0.05
+  periods_per_year: 252
+  multiple_testing: holm
+  primary_metric: sharpe_delta
+  primary_strategy: A06_frozen
+  benchmarks:
+  - exp003_baseline
+  - exp004
+  - buy_and_hold
+  - passive_25
+  - passive_50
+  - passive_75
+  - development_exposure_matched
+research:
+  inference_scope: reserved_historical_holdout
+  prospective_validation: false
+  original_data_provenance_verified: false
+  holdout_optimization: false
+  protocol_defined_before_evaluation: true
+artifacts:
+  directory: artifacts/final_holdout/EXP007
