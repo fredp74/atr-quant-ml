@@ -1,0 +1,23 @@
+project:
+  name: ATR Quant ML
+  build: 008
+
+experiments:
+  EXP001: artifacts/backtest_001
+  EXP002: artifacts/backtest_002
+  EXP003: artifacts/backtest_003
+
+execution:
+  initial_capital: 100000
+  commission_bps: 5
+  slippage_bps: 2
+
+benchmarks:
+  fixed_allocations:
+    - 0.25
+    - 0.50
+    - 0.75
+  max_allocation: 1.0
+
+artifacts:
+  directory: artifacts/benchmark_comparison
