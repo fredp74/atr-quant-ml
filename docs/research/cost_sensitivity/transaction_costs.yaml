@@ -1,0 +1,36 @@
+project:
+  name: ATR Quant ML
+  build: "009"
+
+experiments:
+  - EXP001
+  - EXP002
+  - EXP003
+
+source:
+  directory: artifacts/benchmark_comparison
+
+execution:
+  initial_capital: 100000
+  reference_cost_bps: 7
+
+sensitivity:
+  cost_bps:
+    - 0
+    - 1
+    - 2
+    - 5
+    - 7
+    - 10
+    - 20
+    - 50
+    - 100
+
+benchmarks:
+  ATR LSTM: atr_lstm_daily.csv
+  Buy & Hold: buy_and_hold_daily.csv
+  Exposure Matched: exposure_matched_daily.csv
+  Volatility Matched: volatility_matched_daily.csv
+
+artifacts:
+  directory: artifacts/cost_sensitivity
