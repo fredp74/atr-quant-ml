@@ -1,0 +1,48 @@
+project:
+  name: ATR Quant ML
+  build: '010'
+  organization: AlgoTradingResearch
+  seed: 42
+data:
+  directory: artifacts/benchmark_comparison
+  expected_observations: 7332
+  periods_per_year: 252
+experiments:
+- EXP001
+- EXP002
+- EXP003
+strategy:
+  name: ATR LSTM
+  filename: atr_lstm_daily.csv
+benchmarks:
+  Buy & Hold: buy_and_hold_daily.csv
+  Exposure Matched: exposure_matched_daily.csv
+  Volatility Matched: volatility_matched_daily.csv
+bootstrap:
+  methods:
+  - moving
+  - stationary
+  block_sizes:
+  - 21
+  - 63
+  - 126
+  replications: 10000
+  confidence_level: 0.95
+inference:
+  risk_free_rate: 0.0
+  multiple_testing: holm
+  significance_level: 0.05
+execution:
+  reference_cost_bps: 7
+artifacts:
+  directory: artifacts/statistical_robustness
+research:
+  final_holdout_used: false
+  ex_post_benchmarks: true
+data_integrity:
+  within_experiment_atol: 1.0e-12
+  cross_experiment_atol: 3.0e-06
+  cross_experiment_max_cagr_difference_bps: 0.001
+  cross_experiment_min_correlation: 0.99999999
+  require_exact_date_alignment: true
+  preserve_original_returns: true

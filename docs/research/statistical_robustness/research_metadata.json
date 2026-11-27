@@ -1,0 +1,260 @@
+{
+  "project": {
+    "name": "ATR Quant ML",
+    "build": "010",
+    "organization": "AlgoTradingResearch",
+    "seed": 42
+  },
+  "profile": "full",
+  "settings": {
+    "replications": 10000,
+    "batch_size": 128,
+    "workers": 4
+  },
+  "configuration": {
+    "project": {
+      "name": "ATR Quant ML",
+      "build": "010",
+      "organization": "AlgoTradingResearch",
+      "seed": 42
+    },
+    "data": {
+      "directory": "artifacts/benchmark_comparison",
+      "expected_observations": 7332,
+      "periods_per_year": 252
+    },
+    "experiments": [
+      "EXP001",
+      "EXP002",
+      "EXP003"
+    ],
+    "strategy": {
+      "name": "ATR LSTM",
+      "filename": "atr_lstm_daily.csv"
+    },
+    "benchmarks": {
+      "Buy & Hold": "buy_and_hold_daily.csv",
+      "Exposure Matched": "exposure_matched_daily.csv",
+      "Volatility Matched": "volatility_matched_daily.csv"
+    },
+    "bootstrap": {
+      "methods": [
+        "moving",
+        "stationary"
+      ],
+      "block_sizes": [
+        21,
+        63,
+        126
+      ],
+      "replications": 10000,
+      "confidence_level": 0.95
+    },
+    "inference": {
+      "risk_free_rate": 0.0,
+      "multiple_testing": "holm",
+      "significance_level": 0.05
+    },
+    "execution": {
+      "reference_cost_bps": 7
+    },
+    "artifacts": {
+      "directory": "artifacts/statistical_robustness"
+    },
+    "research": {
+      "final_holdout_used": false,
+      "ex_post_benchmarks": true
+    },
+    "data_integrity": {
+      "within_experiment_atol": 1e-12,
+      "cross_experiment_atol": 3e-06,
+      "cross_experiment_max_cagr_difference_bps": 0.001,
+      "cross_experiment_min_correlation": 0.99999999,
+      "require_exact_date_alignment": true,
+      "preserve_original_returns": true
+    }
+  },
+  "configuration_sha256": "d46a266e245ee9f62b101a5e4cff1887f939fddf4e9ef7e287bc1b3b37d1f9fc",
+  "timestamp_utc": "2026-11-27T15:25:08.913335+00:00",
+  "git_revision_before_build_commit": "c0d7146ca495ac88de68100de9e9a3ad68d69e82",
+  "source_sha256": {
+    "C:\\atr-quant-ml\\scripts\\analyze_statistical_robustness.py": "0546800e1b0a3c64ebfcc37f63bc728a3f888be1a9489f8d4ece14255b7a740d",
+    "src\\atr_quant_ml\\risk\\bootstrap.py": "aede381a6b3787be1a98ff3604371aa1817f615a5835a8e5a9c96134d7f1e4e7",
+    "src\\atr_quant_ml\\risk\\inference.py": "4ffdc669e7d9b9729d3c3d7f52e9b1c21708ab4f65be3ba2ab36ba3f9dcf67dd",
+    "src\\atr_quant_ml\\risk\\robustness.py": "469cb8a9fa4394202153e2255cfc8214c50ac38fcf43841c96f8e4a77aa9362f",
+    "src\\atr_quant_ml\\risk\\data_integrity.py": "989f4ddda1d25a571f047c3f4be39a8bc4d808369a61a797da6bfc7500a80d7a"
+  },
+  "python": "3.13.14",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "numpy": "2.5.5",
+  "pandas": "3.1.1",
+  "research_jobs": 54,
+  "total_replications": 540000,
+  "elapsed_seconds": 140.50264990000142,
+  "replications_per_second": 3843.343882726261,
+  "final_holdout_used": false,
+  "ex_post_benchmarks": true,
+  "inference_scope": "exploratory_conditional",
+  "multiple_testing_families": {
+    "cagr_difference": 54,
+    "sharpe_difference": 54,
+    "alpha": 54
+  },
+  "input_manifest": [
+    {
+      "experiment": "EXP001",
+      "strategy": "ATR LSTM",
+      "path": "artifacts\\benchmark_comparison\\EXP001\\atr_lstm_daily.csv",
+      "sha256": "8436da21befd370991db10ba14642d705583a2d620c7b991c4fb9732c9342753",
+      "observations": 7332,
+      "start_date": "1993-02-01",
+      "end_date": "2022-03-11"
+    },
+    {
+      "experiment": "EXP001",
+      "strategy": "Buy & Hold",
+      "path": "artifacts\\benchmark_comparison\\EXP001\\buy_and_hold_daily.csv",
+      "sha256": "0794f5d88e22c4ab8da88117c6fc5477e4a8a74c7519ed305209329698e8f563",
+      "observations": 7332,
+      "start_date": "1993-02-01",
+      "end_date": "2022-03-11"
+    },
+    {
+      "experiment": "EXP001",
+      "strategy": "Exposure Matched",
+      "path": "artifacts\\benchmark_comparison\\EXP001\\exposure_matched_daily.csv",
+      "sha256": "72d9a9fd0013b70c1a2299bdb3a108fd09e09f47700b5e4131b9b6e138a6d2ba",
+      "observations": 7332,
+      "start_date": "1993-02-01",
+      "end_date": "2022-03-11"
+    },
+    {
+      "experiment": "EXP001",
+      "strategy": "Volatility Matched",
+      "path": "artifacts\\benchmark_comparison\\EXP001\\volatility_matched_daily.csv",
+      "sha256": "787ba336b10d78c9d6272d11bcfcc619007d6ef454fd4fec7a2c54d45f0ae6f9",
+      "observations": 7332,
+      "start_date": "1993-02-01",
+      "end_date": "2022-03-11"
+    },
+    {
+      "experiment": "EXP002",
+      "strategy": "ATR LSTM",
+      "path": "artifacts\\benchmark_comparison\\EXP002\\atr_lstm_daily.csv",
+      "sha256": "0fb569cae8af5b92debb1020ac006f4e1e78a8df38a4483179a04fbcc8d08ee9",
+      "observations": 7332,
+      "start_date": "1993-02-01",
+      "end_date": "2022-03-11"
+    },
+    {
+      "experiment": "EXP002",
+      "strategy": "Buy & Hold",
+      "path": "artifacts\\benchmark_comparison\\EXP002\\buy_and_hold_daily.csv",
+      "sha256": "e5777314804adc171cc004de825333fb668e08ebe16cf5f6e365a1d725ae0978",
+      "observations": 7332,
+      "start_date": "1993-02-01",
+      "end_date": "2022-03-11"
+    },
+    {
+      "experiment": "EXP002",
+      "strategy": "Exposure Matched",
+      "path": "artifacts\\benchmark_comparison\\EXP002\\exposure_matched_daily.csv",
+      "sha256": "67c8f6baf6c7de448dfc2e6d06fc106727e4ac296f71af64a40f0a00a3721678",
+      "observations": 7332,
+      "start_date": "1993-02-01",
+      "end_date": "2022-03-11"
+    },
+    {
+      "experiment": "EXP002",
+      "strategy": "Volatility Matched",
+      "path": "artifacts\\benchmark_comparison\\EXP002\\volatility_matched_daily.csv",
+      "sha256": "4f125703ea0d12f48b3e72c15f35c9eba6a4c39276fc2a0d327e11daa5a7f61f",
+      "observations": 7332,
+      "start_date": "1993-02-01",
+      "end_date": "2022-03-11"
+    },
+    {
+      "experiment": "EXP003",
+      "strategy": "ATR LSTM",
+      "path": "artifacts\\benchmark_comparison\\EXP003\\atr_lstm_daily.csv",
+      "sha256": "3f25794a457a93ff8afe34f51389e9d72746c862dae10435eca4293e33d5ce7d",
+      "observations": 7332,
+      "start_date": "1993-02-01",
+      "end_date": "2022-03-11"
+    },
+    {
+      "experiment": "EXP003",
+      "strategy": "Buy & Hold",
+      "path": "artifacts\\benchmark_comparison\\EXP003\\buy_and_hold_daily.csv",
+      "sha256": "d1388aab619b0a69bee2d856928186f908ebc091c408d02dee7f0063c9b451f2",
+      "observations": 7332,
+      "start_date": "1993-02-01",
+      "end_date": "2022-03-11"
+    },
+    {
+      "experiment": "EXP003",
+      "strategy": "Exposure Matched",
+      "path": "artifacts\\benchmark_comparison\\EXP003\\exposure_matched_daily.csv",
+      "sha256": "2eb12b9220a51d70eb02fa23c1830499f7d5c11966de9dd5e89ab5363f31f46d",
+      "observations": 7332,
+      "start_date": "1993-02-01",
+      "end_date": "2022-03-11"
+    },
+    {
+      "experiment": "EXP003",
+      "strategy": "Volatility Matched",
+      "path": "artifacts\\benchmark_comparison\\EXP003\\volatility_matched_daily.csv",
+      "sha256": "1ba3962d4fcf69edb6a7ef8b0e152635ee4cdd1df028e763bce90d32685435ab",
+      "observations": 7332,
+      "start_date": "1993-02-01",
+      "end_date": "2022-03-11"
+    }
+  ],
+  "data_integrity": [
+    {
+      "experiment_a": "EXP001",
+      "experiment_b": "EXP002",
+      "observations": 7332,
+      "exact_differences": 7166,
+      "mean_absolute_difference": 3.282228786042553e-07,
+      "max_absolute_difference": 2.021879490277101e-06,
+      "rmse": 4.321873492257964e-07,
+      "correlation": 0.9999999993217425,
+      "reference_cagr": 0.10094285786707656,
+      "candidate_cagr": 0.10094284004901559,
+      "cagr_difference_bps": -0.0001781806097111982,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "experiment_a": "EXP001",
+      "experiment_b": "EXP003",
+      "observations": 7332,
+      "exact_differences": 7158,
+      "mean_absolute_difference": 3.2922251797800314e-07,
+      "max_absolute_difference": 2.1071947622353093e-06,
+      "rmse": 4.2878903952172716e-07,
+      "correlation": 0.9999999993324032,
+      "reference_cagr": 0.10094285786707656,
+      "candidate_cagr": 0.10094286975542144,
+      "cagr_difference_bps": 0.00011888344877974966,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "experiment_a": "EXP002",
+      "experiment_b": "EXP003",
+      "observations": 7332,
+      "exact_differences": 7152,
+      "mean_absolute_difference": 3.255713073004718e-07,
+      "max_absolute_difference": 1.978941868374662e-06,
+      "rmse": 4.279977491746401e-07,
+      "correlation": 0.9999999993348299,
+      "reference_cagr": 0.10094284004901559,
+      "candidate_cagr": 0.10094286975542144,
+      "cagr_difference_bps": 0.00029706405849094786,
+      "passed": true,
+      "failures": []
+    }
+  ]
+}
