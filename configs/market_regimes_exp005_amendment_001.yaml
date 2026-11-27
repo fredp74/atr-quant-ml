@@ -1,0 +1,22 @@
+amendment_id: EXP005-AMENDMENT-001
+base_configuration: configs/market_regimes_exp005.yaml
+base_configuration_sha256: d6f8a4f854d2c8e523684f5799c55c41d2ca47b26adb92c041d9b583bd5b650e
+base_protocol_sha256: 33880b8556967a622ee85efcdcb30c31db36bddf42bf87f34cbfc7ec129423f0
+reason: monte_carlo_p_value_resolution
+previous_replications: 10000
+statistical_overrides:
+  replications: 50000
+  expected_bootstrap_trajectories: 300000
+runtime:
+  blas_threads: 8
+  sequential_configurations: true
+primary_hypotheses: 528
+previous_minimum_raw_p_value: 9.999000099990002e-05
+amended_minimum_raw_p_value: 1.999960000799984e-05
+previous_minimum_holm_p_value: 0.0527947205279472
+amended_minimum_holm_p_value: 0.010559788804223915
+significance_level: 0.05
+formal_historical_inference_executed: false
+historical_numerical_preflight_executed: true
+independent_confirmation: false
+inference_scope: exploratory

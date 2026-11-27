@@ -4,8 +4,8 @@
 
 [![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?logo=pytorch&logoColor=white)](https://pytorch.org/)
-![Tests](https://img.shields.io/badge/tests-150%20passed-brightgreen)
-![Build](https://img.shields.io/badge/build-010-blue)
+![Tests](https://img.shields.io/badge/tests-1113%20passed-brightgreen)
+![Build](https://img.shields.io/badge/build-012-blue)
 ![Status](https://img.shields.io/badge/status-research-orange)
 
 A quantitative machine learning research framework for algorithmic
@@ -211,6 +211,7 @@ and more compact neural network architectures.
 | EXP002 | Relative Volume LSTM | Relative volume feature normalization |
 | EXP003 | Compact LSTM | Reduced recurrent model complexity |
 | EXP004 | Signal Optimization | Walk-forward execution policy selection |
+| EXP005 | Market Regime Analysis | Conditional predictive and economic research |
 
 ### Predictive Performance
 
@@ -503,6 +504,81 @@ checks and source compilation checks.
 
 ---
 
+## Market Regime Analysis - EXP005
+
+BUILD 012 extends ATR Quant ML with a reproducible
+market regime research framework.
+
+### Research Capabilities
+
+- Causal market index reconstruction.
+- Trend, volatility and drawdown classification.
+- Composite market regime analysis.
+- Regime transitions and episode duration.
+- Conditional predictive and calibration diagnostics.
+- Economic performance and benchmark attribution.
+- Regime-conditioned paired block bootstrap.
+- Leave-one-fold-out stability analysis.
+- Reproducible research dashboards.
+
+### Research Results
+
+| Parameter | Result |
+|---|---:|
+| Historical validation observations | 6,824 |
+| Validation folds | 4 |
+| Observed composite regimes | 26 |
+| Eligible regimes | 22 |
+| Economic strategies | 9 |
+| LSTM pooled ROC AUC | 0.535094 |
+| LSTM within-fold ROC AUC | 0.525701 |
+| Global Brier Skill Score | -0.60% |
+| Bootstrap trajectories | 300,000 |
+| Statistical evaluations | 3,168 |
+| Primary hypotheses | 528 |
+| Primary testable hypotheses | 415 |
+| Primary non-testable hypotheses | 113 |
+| Significant adjusted hypotheses | 0 |
+| Research charts | 24 |
+| Final holdout used | No |
+
+### Global Economic Performance
+
+| Strategy | Sharpe ratio |
+|---|---:|
+| Walk-forward ex ante | 0.6334 |
+| Buy & Hold | 0.6107 |
+| EXP004 optimized | 0.5537 |
+| EXP003 baseline | 0.4746 |
+
+Historical performance varies across market regimes.
+
+However, no statistically significant outperformance
+has been demonstrated after Holm correction.
+
+The exploratory bear / medium-volatility / stress
+regime exhibits promising historical results, but
+all invested observations are concentrated in a
+single validation fold.
+
+These results do not constitute independent confirmation.
+
+### EXP005 Executive Research Dashboard
+
+![EXP005 Executive Research Dashboard](docs/research/market_regimes/charts/24_executive_research_summary.png)
+
+### Research Documentation
+
+- [EXP005 Scientific Report](docs/research/market_regimes/)
+- [Research Charts](docs/research/market_regimes/charts/)
+- [Primary Hypothesis Tests](docs/research/market_regimes/statistics/primary_hypothesis_tests.csv)
+- [Statistical Configuration Summary](docs/research/market_regimes/statistics/configuration_summary.csv)
+- [Research Metadata](docs/research/market_regimes/statistics/metadata.json)
+- [Research Configurations](docs/research/market_regimes/configuration/)
+- [Archive Integrity](docs/research/market_regimes/SHA256SUMS.txt)
+
+---
+
 ## Repository Structure
 
 ```text
@@ -513,14 +589,17 @@ atr-quant-ml/
 │   └── research/
 │       ├── cost_sensitivity/
 │       ├── data_integrity/
-│       └── statistical_robustness/
+│       ├── statistical_robustness/
+│       ├── signal_optimization/
+│       └── market_regimes/
 ├── examples/
 ├── notebooks/
 ├── scripts/
 ├── src/
 │   └── atr_quant_ml/
 │       ├── backtesting/
-│       └── risk/
+│       ├── risk/
+│       └── regimes/
 ├── tests/
 ├── CHANGELOG.md
 ├── pyproject.toml
@@ -545,13 +624,13 @@ methodological decisions and reproducible visualizations.
 | 009 | Transaction Cost Sensitivity | Completed |
 | 010 | Statistical Robustness and Block Bootstrap | Completed |
 | 011 | Turnover Reduction and Signal Hysteresis | Completed |
-| 012 | Market Regime Analysis | Planned |
+| 012 | Market Regime Analysis | Completed |
 | 013 | Walk-Forward Portfolio Allocation | Planned |
 | 014 | Independent Final Holdout Validation | Planned |
 | 015 | Research API and Integration | Planned |
 
-The next research stage will investigate signal hysteresis,
-signal persistence and minimum holding periods.
+The next research stage will investigate chronological
+walk-forward portfolio allocation.
 
 Parameter selection must remain chronological and must
 not access the reserved final holdout.
@@ -574,11 +653,11 @@ The framework emphasizes:
 
 | Quality indicator | Result |
 |---|---|
-| Automated tests | 150 passed |
+| Automated tests | 1113 passed |
 | Dependency validation | Passed |
-| Statistical research jobs | 54/54 |
-| Archived statistical charts | 7 |
-| Statistical archive checksums | 13/13 |
+| EXP005 bootstrap configurations | 6/6 |
+| EXP005 archived research charts | 24 |
+| EXP005 archive checksums | 41/41 |
 | Final holdout | Reserved |
 
 Reference research environment: NucBox M7, Windows,
@@ -591,10 +670,10 @@ Python and parallel NumPy-based statistical processing.
 - Predictive accuracy does not imply trading profitability.
 - Transaction costs may materially reduce returns.
 - Historical backtests remain sensitive to model selection.
-- Passive benchmark matching is performed ex post.
+- Ex-post passive benchmark matching uses realized information.
 - Bootstrap inference is conditional on historical returns.
 - Bootstrap confidence intervals are not simultaneous.
-- Multiple-testing control is applied by metric family.
+- Multiple-testing control depends on the experiment's defined hypothesis family.
 - Model selection uncertainty is not fully captured.
 - Independent final holdout validation remains pending.
 

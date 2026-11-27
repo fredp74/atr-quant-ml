@@ -1,0 +1,7 @@
+method,block_size,primary_configuration,hypotheses,testable,not_testable,outperformance,underperformance,inconclusive,rejected,minimum_raw_p_value,minimum_holm_p_value
+moving,21,False,528,464,64,0,0,464,0,0.00059998800023999517,0.31679366412671744
+moving,63,False,528,400,128,0,0,400,0,0.0017999640007199855,0.95038099238015239
+moving,126,False,528,351,177,0,0,351,0,0.0035599288014239714,1
+stationary,21,False,528,464,64,0,0,464,0,0.0010599788004239915,0.55966880662386753
+stationary,63,True,528,415,113,0,0,415,0,0.002879942401151977,1
+stationary,126,False,528,367,161,0,0,367,0,0.0047599048019039622,1

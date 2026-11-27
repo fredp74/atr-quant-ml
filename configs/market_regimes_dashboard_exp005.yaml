@@ -1,0 +1,58 @@
+project:
+  name: ATR Quant ML
+  organization: AlgoTradingResearch
+  build: "012"
+  experiment: EXP005
+
+research:
+  source_experiment: EXP005
+  inference_scope: exploratory
+  independent_confirmation: false
+  final_holdout_used: false
+  model_retraining: false
+  strategy_recalculation: false
+  portfolio_optimization: false
+  bootstrap_reexecution: false
+
+inputs:
+  expected_observations: 6824
+  expected_strategies: 9
+  expected_eligible_regimes: 22
+  expected_historical_sources: 20
+  expected_protocol_files: 4
+  expected_statistical_files: 9
+  expected_primary_hypotheses: 528
+  expected_statistical_evaluations: 3168
+  expected_stability_evaluations: 2112
+  expected_fold_contributions: 792
+
+rendering:
+  backend: Agg
+  format: png
+  dpi: 300
+  language: en
+  font_family: DejaVu Sans
+  figure_width: 14
+  figure_height: 8
+
+theme:
+  navy: "#0B1729"
+  panel: "#13243A"
+  cyan: "#22D3EE"
+  orange: "#F59E0B"
+  green: "#34D399"
+  red: "#FB7185"
+  white: "#F1F5F9"
+  muted: "#94A3B8"
+  grid: "#30445C"
+
+branding:
+  footer: "ATR QUANT ML | EXP005 | ALGOTRADINGRESEARCH.COM"
+  website: "https://algotradingresearch.com"
+  research_notice: "Exploratory research - Not independently validated"
+
+artifacts:
+  statistical_directory: artifacts/market_regimes/EXP005/statistical_robustness
+  dashboard_directory: artifacts/market_regimes/EXP005/dashboard
+  expected_charts: 24
+  overwrite: false

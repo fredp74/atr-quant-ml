@@ -1,0 +1,296 @@
+{
+  "blas_info": [
+    {
+      "architecture": "Haswell",
+      "filepath": "C:\\atr-quant-ml\\.venv\\Lib\\site-packages\\numpy.libs\\libscipy_openblas64_-4e39871015dc1470c682dc512497ee22.dll",
+      "internal_api": "openblas",
+      "num_threads": 8,
+      "prefix": "libscipy_openblas",
+      "threading_layer": "pthreads",
+      "user_api": "blas",
+      "version": "0.3.34.237.2"
+    },
+    {
+      "filepath": "C:\\atr-quant-ml\\.venv\\Lib\\site-packages\\sklearn\\.libs\\vcomp140.dll",
+      "internal_api": "openmp",
+      "num_threads": 16,
+      "prefix": "vcomp",
+      "user_api": "openmp",
+      "version": null
+    },
+    {
+      "architecture": "Haswell",
+      "filepath": "C:\\atr-quant-ml\\.venv\\Lib\\site-packages\\scipy.libs\\libscipy_openblas-197ee2fc9b4d071f7e048078cac74115.dll",
+      "internal_api": "openblas",
+      "num_threads": 8,
+      "prefix": "libscipy_openblas",
+      "threading_layer": "pthreads",
+      "user_api": "blas",
+      "version": "0.3.31.dev"
+    }
+  ],
+  "bootstrap_trajectories": 300000,
+  "build": "012",
+  "created_utc": "2026-11-27T18:11:40.730218+00:00",
+  "elapsed_seconds_before_archive": 272.4503401999973,
+  "end": "2022-03-11 00:00:00",
+  "experiment": "EXP005",
+  "final_holdout_used": false,
+  "formal_historical_inference_executed": true,
+  "independent_confirmation": false,
+  "inference_scope": "exploratory",
+  "model_retraining": false,
+  "new_market_download": false,
+  "observations": 6824,
+  "organization": "AlgoTradingResearch",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "portfolio_optimization": false,
+  "primary_hypotheses": 528,
+  "project": "ATR Quant ML",
+  "protocol_sha256": {
+    "configs/market_regimes_exp005.yaml": "d6f8a4f854d2c8e523684f5799c55c41d2ca47b26adb92c041d9b583bd5b650e",
+    "configs/market_regimes_exp005_amendment_001.yaml": "ed6ea3fdb4a433d45980612cf59b1044fd6ba7f3d20e01a1349cba87de3ddf33",
+    "docs/protocols/EXP005_statistical_amendment_001.md": "07cb2c0091aecc07dda8973674bdbacb74ecd38920e311f70e3cf2a5717d4d76",
+    "docs/protocols/EXP005_statistical_protocol.md": "33880b8556967a622ee85efcdcb30c31db36bddf42bf87f34cbfc7ec129423f0"
+  },
+  "python": "3.13.14",
+  "regime_labels": [
+    [
+      "trend_regime",
+      "bull"
+    ],
+    [
+      "trend_regime",
+      "sideways"
+    ],
+    [
+      "trend_regime",
+      "bear"
+    ],
+    [
+      "volatility_regime",
+      "low"
+    ],
+    [
+      "volatility_regime",
+      "medium"
+    ],
+    [
+      "volatility_regime",
+      "high"
+    ],
+    [
+      "drawdown_regime",
+      "normal"
+    ],
+    [
+      "drawdown_regime",
+      "correction"
+    ],
+    [
+      "drawdown_regime",
+      "stress"
+    ],
+    [
+      "composite_regime",
+      "bull|low|normal"
+    ],
+    [
+      "composite_regime",
+      "bull|low|correction"
+    ],
+    [
+      "composite_regime",
+      "bull|low|stress"
+    ],
+    [
+      "composite_regime",
+      "bull|medium|normal"
+    ],
+    [
+      "composite_regime",
+      "bull|medium|stress"
+    ],
+    [
+      "composite_regime",
+      "bull|high|normal"
+    ],
+    [
+      "composite_regime",
+      "sideways|low|normal"
+    ],
+    [
+      "composite_regime",
+      "sideways|low|stress"
+    ],
+    [
+      "composite_regime",
+      "sideways|medium|normal"
+    ],
+    [
+      "composite_regime",
+      "bear|medium|correction"
+    ],
+    [
+      "composite_regime",
+      "bear|medium|stress"
+    ],
+    [
+      "composite_regime",
+      "bear|high|correction"
+    ],
+    [
+      "composite_regime",
+      "bear|high|stress"
+    ]
+  ],
+  "runtime_settings": {
+    "blas_threads": 8,
+    "sequential_configurations": true
+  },
+  "source_experiment": "EXP004",
+  "source_sha256": {
+    "artifacts\\lstm_sp500_exp003\\fold_1_predictions.csv": "d76ae14a38266963045001d6b9756fe58ca0a157ad14f820d6104d8d5b723d48",
+    "artifacts\\lstm_sp500_exp003\\fold_2_predictions.csv": "92e44681e36b21a5a762bbf07b3f93e45439e42b9b4cb90045a5f0947c196a3b",
+    "artifacts\\lstm_sp500_exp003\\fold_3_predictions.csv": "d7090cf74df9991333f9c375148353820dc7ae646c2855d977b67845066bb3d3",
+    "artifacts\\lstm_sp500_exp003\\fold_4_predictions.csv": "c956facf55433c0425e91e395517095d0b28745ed41bda20262ba89c4f353409",
+    "artifacts\\lstm_sp500_exp003\\fold_5_predictions.csv": "4396c50f2e174683d428b65fefd3b873aaf181a1082deecaf191f477faa15f61",
+    "artifacts\\signal_benchmarks\\EXP004\\benchmark_deltas.csv": "d82b47da70881e7ac5b31b997ec9a84141a177acdf42b6ff0edb089a6aae0961",
+    "artifacts\\signal_benchmarks\\EXP004\\buy_and_hold_daily.csv": "3e06ebe771a2b931037d34547c6bd440cdb7883e235e2e43a09e87f78c7b5b1b",
+    "artifacts\\signal_benchmarks\\EXP004\\ex_ante_allocations.csv": "5f023f514bf8706b0b7e7ba39e676cd17c01b1446ca4868bb1b495d6f8002f38",
+    "artifacts\\signal_benchmarks\\EXP004\\exp003_baseline_daily.csv": "79da77bf97725512693ee57c03c26012218785582e5d1701bcc78661328f4b0f",
+    "artifacts\\signal_benchmarks\\EXP004\\exp004_daily.csv": "2265e203d8d0114a6b11b15f2eab33556c1187a9a8afb30b1c9609180d62f27b",
+    "artifacts\\signal_benchmarks\\EXP004\\exposure_matched_daily.csv": "1ff352af70ec359427a98858181b5c6da6d3fcc435bfebd889bb111f65057537",
+    "artifacts\\signal_benchmarks\\EXP004\\paired_daily_returns.csv": "9d3a984e879b416fbcfc8c2f7885d3f73bb91173a79a6ad867f2123b716d4478",
+    "artifacts\\signal_benchmarks\\EXP004\\passive_25_daily.csv": "f942baca00e94c48d3503d856e91ea28fa76a5cd7e103ebdc06fdce225430c7c",
+    "artifacts\\signal_benchmarks\\EXP004\\passive_50_daily.csv": "b44f453a3acc2a966ed0ff816af39808b52612dcd62ddb00639bd23c72da95ae",
+    "artifacts\\signal_benchmarks\\EXP004\\passive_75_daily.csv": "431270dc4f512cb1355d13f5e6fe4be9a6e4a7573da25fe6430c30ffe3b51878",
+    "artifacts\\signal_benchmarks\\EXP004\\performance_summary.csv": "b635136876f484aa4e82fd17fcfa3161946899eb1c4a732e42084013934f8172",
+    "artifacts\\signal_benchmarks\\EXP004\\research_metadata.json": "3ac32f543b078f545cbaca0811c83d1a6af5fd8ed0b0e0691f5249d2a543daee",
+    "artifacts\\signal_benchmarks\\EXP004\\volatility_matched_daily.csv": "66bf595b8d685bd125a408119552ca2de4db25f5b572adf3b2646148d57564d9",
+    "artifacts\\signal_benchmarks\\EXP004\\walk_forward_ex_ante_daily.csv": "8cefeb817ed0cfb39b9c21c920ee3e72f3fde4568496a57e0d16fcabe1a6e0ba",
+    "artifacts\\signal_optimization\\EXP004\\research_dataset.csv": "d28f5d31e19704db06f84c91b18e80b766b13f9badc75b4ad35c11ae5904b2e1"
+  },
+  "start": "1995-02-03 00:00:00",
+  "statistical_evaluations": 3168,
+  "statistical_settings": {
+    "active_strategy": "exp004",
+    "artifacts_directory": "artifacts/market_regimes/EXP005/statistical_robustness",
+    "batch_size": 128,
+    "benchmarks": [
+      "exp003_baseline",
+      "buy_and_hold",
+      "passive_25",
+      "passive_50",
+      "passive_75",
+      "exposure_matched",
+      "volatility_matched",
+      "walk_forward_ex_ante"
+    ],
+    "block_sizes": [
+      21,
+      63,
+      126
+    ],
+    "bootstrap": {
+      "allow_blocks_across_fold_boundaries": true,
+      "common_indices_across_comparisons": true,
+      "joint_regime_resampling": true,
+      "joint_strategy_resampling": true,
+      "moving_block_circular": false,
+      "preserve_archived_net_returns": true,
+      "recalculate_positions": false,
+      "recalculate_regime_labels": false,
+      "recalculate_transaction_costs": false,
+      "resampling_scope": "full_chronological_sample",
+      "stationary_block_circular": true,
+      "stationary_block_distribution": "geometric"
+    },
+    "confidence_level": 0.95,
+    "ddof": 0,
+    "dimensions": [
+      "trend_regime",
+      "volatility_regime",
+      "drawdown_regime",
+      "composite_regime"
+    ],
+    "expected_bootstrap_trajectories": 300000,
+    "expected_eligible_composite_regimes": 13,
+    "expected_eligible_regimes": 22,
+    "expected_observations": 6824,
+    "expected_primary_hypotheses": 528,
+    "expected_total_evaluations": 3168,
+    "final_holdout_used": false,
+    "independent_confirmation": false,
+    "inference": {
+      "alternative": "two_sided",
+      "confidence_interval": "percentile",
+      "finite_sample_p_value_correction": true,
+      "invalid_replication_policy": "strict",
+      "multiple_testing_method": "holm",
+      "p_value_method": "centered_bootstrap",
+      "primary_family": "all_regimes_benchmarks_metrics",
+      "retain_untestable_hypotheses_in_family": true,
+      "secondary_family": "per_configuration",
+      "simultaneous_confidence_intervals": false,
+      "undefined_sharpe_policy": "nan",
+      "untestable_adjustment_placeholder": 1.0
+    },
+    "inference_scope": "exploratory",
+    "methods": [
+      "moving",
+      "stationary"
+    ],
+    "metrics": [
+      "annualized_mean_return_delta",
+      "conditional_sharpe_delta",
+      "mean_daily_log_return_delta"
+    ],
+    "minimum_regime_observations": 100,
+    "model_retraining": false,
+    "new_market_download": false,
+    "periods_per_year": 252,
+    "portfolio_optimization": false,
+    "primary_block_size": 63,
+    "primary_method": "stationary",
+    "protocol_frozen_before_bootstrap": true,
+    "replications": 50000,
+    "risk_free_rate": 0.0,
+    "seed": 42,
+    "significance_level": 0.05,
+    "source_experiment": "EXP005",
+    "stability": {
+      "focus_regime": "bear|medium|stress",
+      "leave_one_fold_out": true,
+      "leave_one_fold_out_inference": false,
+      "report_fold_exposure": true,
+      "report_fold_log_return_contribution": true,
+      "report_fold_observations": true
+    },
+    "strategy_recalculation": false,
+    "validation_folds": [
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  "strategies": [
+    "exp004",
+    "exp003_baseline",
+    "buy_and_hold",
+    "passive_25",
+    "passive_50",
+    "passive_75",
+    "exposure_matched",
+    "volatility_matched",
+    "walk_forward_ex_ante"
+  ],
+  "strategy_recalculation": false,
+  "versions": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "threadpoolctl": "3.8.0"
+  }
+}
