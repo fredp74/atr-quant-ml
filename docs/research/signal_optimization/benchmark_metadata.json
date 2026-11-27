@@ -1,0 +1,35 @@
+{
+  "experiment": "EXP004",
+  "build": "011",
+  "observations": 6824,
+  "start": "1995-02-03 00:00:00",
+  "end": "2022-03-11 00:00:00",
+  "initial_capital": 100000,
+  "commission_bps": 5,
+  "slippage_bps": 2,
+  "cash_yield": 0,
+  "periods_per_year": 252,
+  "strategies": 9,
+  "ex_post_exposure": 0.4956037514654162,
+  "ex_post_volatility_weight": 0.5899624183172202,
+  "ex_ante_mean_allocation": 0.367654604057735,
+  "ex_ante_fold_allocations": {
+    "2": 0.4812623274161736,
+    "3": 0.22819701762313602,
+    "4": 0.3115590711916305,
+    "5": 0.4496
+  },
+  "source_sha256": {
+    "calibration_scores.csv": "92448e88cdc9389e5e4cd64708c89c52b943be39eea475b7dab6f8bca10d12f6",
+    "exp003_baseline_daily.csv": "79da77bf97725512693ee57c03c26012218785582e5d1701bcc78661328f4b0f",
+    "exp004_daily.csv": "2265e203d8d0114a6b11b15f2eab33556c1187a9a8afb30b1c9609180d62f27b",
+    "performance_summary.csv": "b32d7fdc051acd5f232101751120151bfb42f91ebbfb2296081cac2437a143a2",
+    "research_config.yaml": "6eacfe9733c1cfca45c29fab204b41bf154903c581913846d0d31cf1c02bc063",
+    "research_dataset.csv": "d28f5d31e19704db06f84c91b18e80b766b13f9badc75b4ad35c11ae5904b2e1",
+    "research_metadata.json": "51b71638fa9b6caf321bdd509d2fc41a0c23ef78a850b61c300e64757644916d",
+    "selected_policies.csv": "5c792053cb0bf29763b9674e3aa17d4b83d1694938a3e0cc850142844e24daba"
+  },
+  "model_retraining": false,
+  "final_holdout_used": false,
+  "inference_scope": "exploratory"
+}

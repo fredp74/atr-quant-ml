@@ -210,6 +210,7 @@ and more compact neural network architectures.
 | EXP001 | Stanford LSTM | Initial multi-horizon financial features |
 | EXP002 | Relative Volume LSTM | Relative volume feature normalization |
 | EXP003 | Compact LSTM | Reduced recurrent model complexity |
+| EXP004 | Signal Optimization | Walk-forward execution policy selection |
 
 ### Predictive Performance
 
@@ -348,6 +349,159 @@ demonstrated after the selected multiple-testing adjustment.
 
 Archived research files include SHA-256 checksums
 for integrity verification.
+
+## Walk-Forward Signal Optimization — EXP004
+
+BUILD 011 extends ATR Quant ML with a modular signal
+engineering and walk-forward policy optimization framework.
+
+The predictive LSTM model remains unchanged. Research focuses
+on improving signal execution, trading persistence and
+portfolio behavior.
+
+### Signal Engineering
+
+- Configurable entry and exit thresholds.
+- Hysteresis-based signal generation.
+- Entry and exit confirmation.
+- Minimum holding period constraints.
+- Continuous portfolio state across validation folds.
+- Expanding-window policy selection.
+- Transaction-cost-aware execution.
+- Ex-post and ex-ante passive allocation benchmarks.
+
+### EXP004 Research Design
+
+| Parameter | Value |
+|---|---:|
+| Historical observations | 7,332 |
+| Paired validation observations | 6,824 |
+| Validation period | 1995-2022 |
+| Validation folds | 4 |
+| Candidate policies | 384 |
+| Calibration evaluations | 1,536 |
+| Transaction costs | 7 bps |
+| Model retraining | No |
+| Final holdout used | No |
+
+### Selected Signal Policy
+
+The same candidate was selected across all four expanding
+calibration windows.
+
+| Parameter | Value |
+|---|---:|
+| Candidate ID | 143 |
+| Entry threshold | 0.60 |
+| Separate exit threshold | None |
+| Entry confirmation | 2 sessions |
+| Exit confirmation | 2 sessions |
+| Minimum holding period | 21 sessions |
+| Eligible evaluations | 37 |
+| Fallbacks | 0 |
+
+Repeated selection indicates historical policy stability,
+but overlapping calibration windows do not constitute
+independent confirmations.
+
+### Economic Performance
+
+The following results compare EXP003 and EXP004 over the
+same 6,824 validation observations.
+
+| Metric | EXP003 | EXP004 |
+|---|---:|---:|
+| Initial capital | $100,000 | $100,000 |
+| Final equity | $312,321 | $456,537 |
+| CAGR | 4.30% | 5.77% |
+| Annualized volatility | 9.90% | 11.28% |
+| Sharpe ratio | 0.4746 | 0.5537 |
+| Sortino ratio | 0.6542 | 0.7798 |
+| Calmar ratio | 0.1745 | 0.2411 |
+| Maximum drawdown | -24.62% | -23.92% |
+| Cumulative turnover | 214 | 114 |
+| Market exposure | 43.17% | 49.56% |
+
+EXP004 improves historical CAGR by 1.47 percentage points
+and reduces cumulative turnover by 46.73%.
+
+The 50% turnover reduction target was not achieved during
+validation. Market exposure and annualized volatility
+increased.
+
+### Passive Benchmark Comparison
+
+| Strategy | CAGR | Sharpe |
+|---|---:|---:|
+| Buy & Hold SPY | 10.34% | 0.6107 |
+| Passive 75% | 8.00% | 0.6089 |
+| Volatility Matched Ex Post | 6.41% | 0.6077 |
+| EXP004 Optimized | 5.77% | 0.5537 |
+| Passive 50% | 5.49% | 0.6070 |
+| Exposure Matched Ex Post | 5.44% | 0.6070 |
+| Walk-Forward Exposure Ex Ante | 4.47% | 0.6334 |
+| EXP003 Baseline | 4.30% | 0.4746 |
+| Passive 25% | 2.82% | 0.6051 |
+
+EXP004 exceeds the exposure-matched benchmark by
+approximately 0.32 percentage points of annualized return.
+
+However, all seven passive benchmarks exhibit higher
+historical Sharpe ratios.
+
+Ex-post matching uses realized validation information.
+The ex-ante benchmark uses calibration-only exposure
+estimates and does not exactly match realized exposure.
+
+### Statistical Robustness
+
+| Parameter | Result |
+|---|---:|
+| Bootstrap methods | 2 |
+| Block lengths | 21 / 63 / 126 |
+| Benchmark comparisons | 8 |
+| Bootstrap configurations | 48 |
+| Paired bootstrap replications | 480,000 |
+| Statistical summaries | 240 |
+| Hypothesis tests | 144 |
+| Significant adjusted hypotheses | 0 |
+| Invalid statistic replications | 0 |
+
+No statistically significant outperformance is established
+after Holm multiple-testing correction, applied separately
+to each family of 48 hypotheses (CAGR, Sharpe and alpha).
+The procedure does not provide global 5% family-wise
+error control across all three metric families.
+
+Bootstrap inference is conditional on archived strategy
+returns and does not repeat predictive model training
+or policy selection.
+
+EXP004 remains exploratory research. The final holdout
+has not been accessed.
+
+### EXP004 Executive Research Dashboard
+
+![EXP004 Research Dashboard](docs/research/signal_optimization/charts/01_research_dashboard.png)
+
+### Research Documentation
+
+- [EXP004 Scientific Report](docs/research/signal_optimization/)
+- [Performance Summary](docs/research/signal_optimization/performance_summary.csv)
+- [Selected Policies](docs/research/signal_optimization/selected_policies.csv)
+- [Calibration Scores](docs/research/signal_optimization/calibration_scores.csv)
+- [Benchmark Deltas](docs/research/signal_optimization/benchmark_deltas.csv)
+- [Bootstrap Summary](docs/research/signal_optimization/bootstrap_summary.csv)
+- [Hypothesis Tests](docs/research/signal_optimization/hypothesis_tests.csv)
+- [Research Charts](docs/research/signal_optimization/charts/)
+- [Archive Integrity](docs/research/signal_optimization/SHA256SUMS.txt)
+
+### Software Validation
+
+BUILD 011 passed 525 automated tests, dependency integrity
+checks and source compilation checks.
+
+---
 
 ## Repository Structure
 

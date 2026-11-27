@@ -1,0 +1,230 @@
+{
+  "project": {
+    "name": "ATR Quant ML",
+    "organization": "AlgoTradingResearch",
+    "build": "011",
+    "experiment": "EXP004",
+    "source_experiment": "EXP003",
+    "seed": 42
+  },
+  "configuration": {
+    "project": {
+      "name": "ATR Quant ML",
+      "organization": "AlgoTradingResearch",
+      "build": "011",
+      "experiment": "EXP004",
+      "source_experiment": "EXP003",
+      "seed": 42
+    },
+    "data": {
+      "reference": "artifacts/benchmark_comparison/EXP003/atr_lstm_daily.csv",
+      "predictions": "artifacts/lstm_sp500_exp003",
+      "expected_observations": 7332,
+      "expected_sha256": "3f25794a457a93ff8afe34f51389e9d72746c862dae10435eca4293e33d5ce7d",
+      "folds": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "execution_aligned": true
+    },
+    "baseline": {
+      "entry_threshold": 0.6,
+      "exit_threshold": null,
+      "entry_confirmation": 1,
+      "exit_confirmation": 1,
+      "min_holding_period": 1
+    },
+    "grid": {
+      "entry_threshold": [
+        0.55,
+        0.6,
+        0.65
+      ],
+      "exit_threshold": [
+        null,
+        0.4,
+        0.45,
+        0.5
+      ],
+      "entry_confirmation": [
+        1,
+        2,
+        3,
+        5
+      ],
+      "exit_confirmation": [
+        1,
+        2
+      ],
+      "min_holding_period": [
+        1,
+        5,
+        10,
+        21
+      ]
+    },
+    "selection": {
+      "objective": "sharpe",
+      "maximum_turnover_ratio": 0.5,
+      "require_cagr_improvement": true,
+      "require_drawdown_improvement": true,
+      "minimum_exposure": 0.1,
+      "maximum_exposure": 0.9,
+      "fallback": "baseline"
+    },
+    "walk_forward": {
+      "method": "expanding",
+      "initial_calibration_folds": 1,
+      "validation_folds": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "calibration_return_gap": 1,
+      "continuous_execution": true,
+      "liquidate_at_fold_boundary": false,
+      "liquidate_at_final_boundary": true
+    },
+    "execution": {
+      "commission_bps": 5.0,
+      "slippage_bps": 2.0,
+      "initial_capital": 100000.0,
+      "periods_per_year": 252
+    },
+    "research": {
+      "model_retraining": false,
+      "final_holdout_used": false,
+      "inference_scope": "exploratory",
+      "ex_post_benchmarks": true,
+      "ex_ante_benchmarks": true
+    },
+    "artifacts": {
+      "directory": "artifacts/signal_optimization/EXP004"
+    }
+  },
+  "timestamp_utc": "2026-11-27T16:11:29.917917+00:00",
+  "git_revision_before_build_commit": "74f0253a5b60c891c2d5e44737b49659cbf46c57",
+  "python": "3.13.14 (tags/v3.13.14:fd17997, Jun 10 2026, 13:03:48) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "numpy": "2.5.5",
+  "pandas": "3.1.1",
+  "input_sha256": {
+    "artifacts\\benchmark_comparison\\EXP003\\atr_lstm_daily.csv": "3f25794a457a93ff8afe34f51389e9d72746c862dae10435eca4293e33d5ce7d",
+    "artifacts\\lstm_sp500_exp003\\fold_1_predictions.csv": "d76ae14a38266963045001d6b9756fe58ca0a157ad14f820d6104d8d5b723d48",
+    "artifacts\\lstm_sp500_exp003\\fold_2_predictions.csv": "92e44681e36b21a5a762bbf07b3f93e45439e42b9b4cb90045a5f0947c196a3b",
+    "artifacts\\lstm_sp500_exp003\\fold_3_predictions.csv": "d7090cf74df9991333f9c375148353820dc7ae646c2855d977b67845066bb3d3",
+    "artifacts\\lstm_sp500_exp003\\fold_4_predictions.csv": "c956facf55433c0425e91e395517095d0b28745ed41bda20262ba89c4f353409",
+    "artifacts\\lstm_sp500_exp003\\fold_5_predictions.csv": "4396c50f2e174683d428b65fefd3b873aaf181a1082deecaf191f477faa15f61",
+    "configs\\signal_optimization_exp004.yaml": "6eacfe9733c1cfca45c29fab204b41bf154903c581913846d0d31cf1c02bc063"
+  },
+  "source_sha256": {
+    "C:\\atr-quant-ml\\scripts\\analyze_signal_optimization.py": "7efd3aad14876ab97e0de1ffccb2e202632ec2f85fe3f65510b7ede9d663173c",
+    "src\\atr_quant_ml\\backtesting\\__init__.py": "5c8f50bc6e65955b47caaa8f5bfc1f80edf23d76024f3207e5b925cd77ba98ab",
+    "src\\atr_quant_ml\\backtesting\\benchmarks.py": "8a8285973f51899bd1fa2aba35261cf1c2cb8279af8850b7fda7d1e64cf0c983",
+    "src\\atr_quant_ml\\backtesting\\calendar.py": "a2aecd5177305b378cad8732a3bdb9597494ebf044d9e27c82332561dea6838a",
+    "src\\atr_quant_ml\\backtesting\\comparison.py": "f04e00abbe1c4cb7f7cba0ac9b552b4690062f6dcf8a4f7fcfb4ca45da7489f1",
+    "src\\atr_quant_ml\\backtesting\\engine.py": "6efd9d0fd4873d859be8cfbc6157367c26da2b38418eb820a31d97e80a6e8a77",
+    "src\\atr_quant_ml\\backtesting\\optimization.py": "fca148cbf6c5f8d5cd580c5882efc74da8e95ddf57b456d2217d15f536dcf5cd",
+    "src\\atr_quant_ml\\backtesting\\policy.py": "595ed06c667dd17feb594ee1715a96685629835e542df7fa76766f06abc5e160",
+    "src\\atr_quant_ml\\backtesting\\research_data.py": "e4e82e6b504b2e20d24236a07797e14db1d2cd98605deafb0d98c6aab589db01",
+    "src\\atr_quant_ml\\backtesting\\sensitivity.py": "e4a00312f003fc3a7084caf366647f09064f532687a86bde4645efd35d17521b",
+    "src\\atr_quant_ml\\backtesting\\walk_forward.py": "70a9feb658210ec2b035a9a425abddc939edbf7b21a8eff1dd5de7eb75aef596",
+    "src\\atr_quant_ml\\risk\\__init__.py": "99e2b2d8f5d4ff78371c15843d83dcb061de481eafb23921999fe058a2e08250",
+    "src\\atr_quant_ml\\risk\\bootstrap.py": "aede381a6b3787be1a98ff3604371aa1817f615a5835a8e5a9c96134d7f1e4e7",
+    "src\\atr_quant_ml\\risk\\data_integrity.py": "989f4ddda1d25a571f047c3f4be39a8bc4d808369a61a797da6bfc7500a80d7a",
+    "src\\atr_quant_ml\\risk\\exposure.py": "896c92704b2120a0cbbba427360da9105b2868c84689b59c8af2a10c55dcf4d7",
+    "src\\atr_quant_ml\\risk\\inference.py": "4ffdc669e7d9b9729d3c3d7f52e9b1c21708ab4f65be3ba2ab36ba3f9dcf67dd",
+    "src\\atr_quant_ml\\risk\\metrics.py": "298bc2ed3680ad12bfaad00928f51814a22b3848dd8a0155802ca15ce6059fb1",
+    "src\\atr_quant_ml\\risk\\robustness.py": "469cb8a9fa4394202153e2255cfc8214c50ac38fcf43841c96f8e4a77aa9362f",
+    "src\\atr_quant_ml\\signals\\__init__.py": "30c282533d3434927411f82436684186931d0b25f774adbdb6066817bc05108a",
+    "src\\atr_quant_ml\\signals\\continuous.py": "9fa31dae236df2b72e5a4e387cf5781ee7d4f6c412bbb7aad54fe7427587f8e2",
+    "src\\atr_quant_ml\\signals\\generator.py": "419f5c69de75a526578fc6c406e0ddb5bb0f53bafec31acfa20d8de01c1d259b",
+    "src\\atr_quant_ml\\signals\\holding.py": "cd63037fef01bfaa2d229415cc7bd33cec2d3f9d80b2be86bf99282ee60714b3",
+    "src\\atr_quant_ml\\signals\\hysteresis.py": "0fc9ee069d37efcba0a304cf8d9cd5a36c69e865e1a3dd6d69e7572515c6ac34",
+    "src\\atr_quant_ml\\signals\\persistence.py": "6355bc1524a970ed3e75053530c6efda559591a9869a1029bfdfc9cadfc70c28",
+    "src\\atr_quant_ml\\signals\\policy.py": "0b8d74c939a8b30d5969598130bb10bd7d062907f9fd854f86e7eaaddc177912"
+  },
+  "calendar_diagnostics": {
+    "observations": 7332,
+    "missing_sources": 0,
+    "covered_executions": 7331,
+    "unexpected_offsets": 0,
+    "terminal_exception": true,
+    "terminal_source": "2022-03-10 00:00:00",
+    "terminal_execution": "2022-03-11 00:00:00"
+  },
+  "dataset_observations": 7332,
+  "validation_observations": 6824,
+  "validation_start": "1995-02-03 00:00:00",
+  "validation_end": "2022-03-11 00:00:00",
+  "candidate_policies": 384,
+  "calibration_evaluations": 1536,
+  "validation_windows": 4,
+  "fallback_windows": 0,
+  "simulation_seconds": 9.476918200001819,
+  "elapsed_seconds": 9.87773499999821,
+  "final_holdout_used": false,
+  "model_retraining": false,
+  "inference_scope": "exploratory",
+  "baseline_full_metrics": {
+    "initial_capital": 100000.0,
+    "final_equity": 305309.4479186951,
+    "total_return": 2.053094479186951,
+    "cagr": 0.039107469359015434,
+    "annual_volatility": 0.09656032481746885,
+    "max_drawdown": -0.24616476827554457,
+    "sharpe": 0.44576987539239593,
+    "sortino": 0.614268838621158,
+    "calmar": 0.1588670451623706,
+    "profit_factor": 1.1346696292620295,
+    "positive_day_ratio": 0.23717948717948717,
+    "observations": 7332,
+    "turnover": 252.0,
+    "market_exposure": 0.42225859247135844,
+    "terminal_turnover": 1.0,
+    "terminal_cost": 0.0007,
+    "final_position": 0.0
+  },
+  "baseline_validation_metrics": {
+    "initial_capital": 100000.0,
+    "final_equity": 312321.2352394057,
+    "total_return": 2.123212352394057,
+    "cagr": 0.04295335599542982,
+    "annual_volatility": 0.09899094402168891,
+    "max_drawdown": -0.24616476827554623,
+    "sharpe": 0.4745613985751634,
+    "sortino": 0.6542282741030175,
+    "calmar": 0.1744902664029878,
+    "profit_factor": 1.1421964737141448,
+    "positive_day_ratio": 0.24428487690504103,
+    "observations": 6824,
+    "turnover": 214.0,
+    "market_exposure": 0.4317116060961313,
+    "terminal_turnover": 1.0,
+    "terminal_cost": 0.0007,
+    "final_position": 0.0
+  },
+  "optimized_validation_metrics": {
+    "initial_capital": 100000.0,
+    "final_equity": 456536.99575726694,
+    "total_return": 3.5653699575726696,
+    "cagr": 0.05767795003766829,
+    "annual_volatility": 0.11278526158948315,
+    "max_drawdown": -0.23920801488311982,
+    "sharpe": 0.5537227189446577,
+    "sortino": 0.7798339361225224,
+    "calmar": 0.24112047443665505,
+    "profit_factor": 1.1589364529943904,
+    "positive_day_ratio": 0.27828253223915594,
+    "observations": 6824,
+    "turnover": 114.0,
+    "market_exposure": 0.4956037514654162,
+    "terminal_turnover": 1.0,
+    "terminal_cost": 0.0007,
+    "final_position": 0.0
+  }
+}

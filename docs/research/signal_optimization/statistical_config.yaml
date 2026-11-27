@@ -1,0 +1,54 @@
+project:
+  name: ATR Quant ML
+  organization: AlgoTradingResearch
+  experiment: EXP004
+  build: "011"
+
+data:
+  directory: artifacts/signal_benchmarks/EXP004
+  returns: paired_daily_returns.csv
+  observations: 6824
+  strategy: exp004
+  benchmarks:
+    - exp003_baseline
+    - buy_and_hold
+    - passive_25
+    - passive_50
+    - passive_75
+    - exposure_matched
+    - volatility_matched
+    - walk_forward_ex_ante
+
+bootstrap:
+  methods:
+    - moving
+    - stationary
+  block_sizes:
+    - 21
+    - 63
+    - 126
+  replications: 10000
+  confidence_level: 0.95
+  seed: 42
+
+inference:
+  periods_per_year: 252
+  risk_free_rate: 0.0
+  significance_level: 0.05
+  correction: holm
+  correction_scope: per_metric
+  metrics:
+    - cagr_difference
+    - sharpe_difference
+    - alpha
+  reference_method: stationary
+  reference_block_size: 63
+
+research:
+  inference_scope: exploratory
+  final_holdout_used: false
+  model_retraining: false
+  selection_bias_adjusted: false
+
+artifacts:
+  directory: artifacts/signal_statistical_robustness/EXP004

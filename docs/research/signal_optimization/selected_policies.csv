@@ -1,0 +1,5 @@
+validation_fold,calibration_start,calibration_end,calibration_observations,validation_start,validation_end,validation_observations,excluded_returns,candidate_count,eligible_count,fallback,selected_candidate_id,initial_position,initial_holding_age,final_position,final_holding_age,entry_threshold,exit_threshold,entry_confirmation,exit_confirmation,min_holding_period,calibration_selected_exposure,calibration_baseline_exposure
+2,1993-02-01 00:00:00,1995-02-01 00:00:00,507,1995-02-03 00:00:00,2001-11-09 00:00:00,1706,1,384,11,False,143,0,0,0,0,0.6,,2,2,21,0.4812623274161736,0.2958579881656805
+3,1993-02-01 00:00:00,2001-11-08 00:00:00,2213,2001-11-12 00:00:00,2008-08-21 00:00:00,1706,1,384,7,False,143,0,0,0,0,0.6,,2,2,21,0.22819701762313602,0.10845006778129236
+4,1993-02-01 00:00:00,2008-08-20 00:00:00,3919,2008-08-22 00:00:00,2015-06-03 00:00:00,1706,1,384,12,False,143,0,0,1,92,0.6,,2,2,21,0.3115590711916305,0.2253125797397295
+5,1993-02-01 00:00:00,2015-06-02 00:00:00,5625,2015-06-04 00:00:00,2022-03-11 00:00:00,1706,1,384,7,False,143,1,92,1,39,0.6,,2,2,21,0.4496,0.38204444444444446

@@ -1,0 +1,63 @@
+project:
+  name: ATR Quant ML
+  organization: AlgoTradingResearch
+  build: "011"
+  experiment: EXP004
+  source_experiment: EXP003
+  seed: 42
+
+data:
+  reference: artifacts/benchmark_comparison/EXP003/atr_lstm_daily.csv
+  predictions: artifacts/lstm_sp500_exp003
+  expected_observations: 7332
+  expected_sha256: 3f25794a457a93ff8afe34f51389e9d72746c862dae10435eca4293e33d5ce7d
+  folds: [1, 2, 3, 4, 5]
+  execution_aligned: true
+
+baseline:
+  entry_threshold: 0.60
+  exit_threshold: null
+  entry_confirmation: 1
+  exit_confirmation: 1
+  min_holding_period: 1
+
+grid:
+  entry_threshold: [0.55, 0.60, 0.65]
+  exit_threshold: [null, 0.40, 0.45, 0.50]
+  entry_confirmation: [1, 2, 3, 5]
+  exit_confirmation: [1, 2]
+  min_holding_period: [1, 5, 10, 21]
+
+selection:
+  objective: sharpe
+  maximum_turnover_ratio: 0.50
+  require_cagr_improvement: true
+  require_drawdown_improvement: true
+  minimum_exposure: 0.10
+  maximum_exposure: 0.90
+  fallback: baseline
+
+walk_forward:
+  method: expanding
+  initial_calibration_folds: 1
+  validation_folds: [2, 3, 4, 5]
+  calibration_return_gap: 1
+  continuous_execution: true
+  liquidate_at_fold_boundary: false
+  liquidate_at_final_boundary: true
+
+execution:
+  commission_bps: 5.0
+  slippage_bps: 2.0
+  initial_capital: 100000.0
+  periods_per_year: 252
+
+research:
+  model_retraining: false
+  final_holdout_used: false
+  inference_scope: exploratory
+  ex_post_benchmarks: true
+  ex_ante_benchmarks: true
+
+artifacts:
+  directory: artifacts/signal_optimization/EXP004
