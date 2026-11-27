@@ -1,0 +1,46 @@
+project:
+  build: "013"
+  experiment: EXP006
+
+statistics:
+  seed: 42
+  replications: 50000
+  confidence_level: 0.95
+  significance_level: 0.05
+  periods_per_year: 252
+  methods: [moving, stationary]
+  block_sizes: [21, 63, 126]
+  primary_method: stationary
+  primary_block_size: 63
+  multiple_testing: holm
+  invalid_replication_policy: strict
+
+comparisons:
+  primary_strategy: A06_adaptive
+  benchmarks:
+    - exp003_baseline
+    - exp004
+    - buy_and_hold
+    - passive_25
+    - passive_50
+    - passive_75
+    - exposure_matched
+    - volatility_matched
+    - walk_forward_ex_ante
+
+  metrics:
+    - cagr_delta
+    - sharpe_delta
+    - mean_daily_log_return_delta
+
+research:
+  inference_scope: exploratory
+  independent_confirmation: false
+  final_holdout_used: false
+  model_retraining: false
+  strategy_recalculation: false
+  portfolio_optimization: false
+  protocol_defined_after_economic_results: true
+
+artifacts:
+  directory: artifacts/portfolio_allocation/EXP006/statistical_robustness

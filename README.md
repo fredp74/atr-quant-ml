@@ -4,8 +4,8 @@
 
 [![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?logo=pytorch&logoColor=white)](https://pytorch.org/)
-![Tests](https://img.shields.io/badge/tests-1113%20passed-brightgreen)
-![Build](https://img.shields.io/badge/build-012-blue)
+![Tests](https://img.shields.io/badge/tests-1159%20passed-brightgreen)
+![Build](https://img.shields.io/badge/build-013-blue)
 ![Status](https://img.shields.io/badge/status-research-orange)
 
 A quantitative machine learning research framework for algorithmic
@@ -212,6 +212,7 @@ and more compact neural network architectures.
 | EXP003 | Compact LSTM | Reduced recurrent model complexity |
 | EXP004 | Signal Optimization | Walk-forward execution policy selection |
 | EXP005 | Market Regime Analysis | Conditional predictive and economic research |
+| EXP006 | Portfolio Allocation | Adaptive walk-forward market allocation |
 
 ### Predictive Performance
 
@@ -579,6 +580,104 @@ These results do not constitute independent confirmation.
 
 ---
 
+## Walk-Forward Portfolio Allocation - EXP006
+
+BUILD 013 introduces dynamic long-only portfolio allocation
+and chronological candidate selection.
+
+### Research Capabilities
+
+- Continuous and discrete probability allocation.
+- Causal volatility targeting.
+- Trend-regime portfolio allocation.
+- Combined probability and volatility allocation.
+- Expanding-window adaptive candidate selection.
+- Continuous portfolio execution across validation folds.
+- Paired portfolio bootstrap inference.
+- Leave-one-fold-out stability diagnostics.
+
+### Research Design
+
+| Parameter | Result |
+|---|---:|
+| Historical observations | 7,332 |
+| Validation observations | 6,824 |
+| Validation folds | 4 |
+| Allocation candidates | 21 |
+| Calibration evaluations | 84 |
+| Economic portfolios | 26 |
+| Transaction costs | 7 bps |
+| Model retraining | No |
+| Final holdout used | No |
+
+### Historical Economic Performance
+
+| Metric | A06 Adaptive | Buy & Hold |
+|---|---:|---:|
+| Initial capital | $100,000 | $100,000 |
+| Final equity | $694,511 | $1,436,667 |
+| CAGR | 7.42% | 10.34% |
+| Annualized volatility | 11.07% | 19.12% |
+| Sharpe ratio | 0.7020 | 0.6107 |
+| Maximum drawdown | -30.78% | -55.42% |
+| Average exposure | 70.96% | 100.00% |
+
+The adaptive portfolio improves observed Sharpe relative
+to EXP003, EXP004 and the archived passive benchmarks.
+
+However, Buy & Hold retains a higher historical CAGR.
+
+Three of four validation folds select trend-regime
+allocation rather than probability-based allocation.
+
+### Statistical Robustness
+
+| Parameter | Result |
+|---|---:|
+| Bootstrap configurations | 6 |
+| Replications per configuration | 50,000 |
+| Bootstrap trajectories | 300,000 |
+| Statistical evaluations | 162 |
+| Primary hypotheses | 27 |
+| Significant primary hypotheses | 2 |
+| Significant evaluations across configurations | 12 |
+| Inconclusive evaluations | 150 |
+| Untestable evaluations | 0 |
+| Significant Sharpe improvements | 0 |
+| Leave-one-fold-out signs preserved | 95/108 |
+
+The same two return hypotheses against Passive 25%
+are significant after Holm correction in all six
+bootstrap configurations.
+
+These findings are mathematically related and do not
+represent independent confirmations.
+
+A06 has substantially higher market exposure than
+Passive 25%. Return superiority does not establish alpha.
+
+No statistically significant Sharpe improvement or
+incremental LSTM-specific advantage has been established.
+
+EXP006 remains exploratory historical research.
+
+### EXP006 Executive Research Dashboard
+
+![EXP006 Executive Research Dashboard](docs/research/portfolio_allocation/charts/12_executive_research_summary.png)
+
+### Research Documentation
+
+- [EXP006 Scientific Report](docs/research/portfolio_allocation/)
+- [Scientific Findings](docs/research/portfolio_allocation/scientific_findings.md)
+- [Economic Performance](docs/research/portfolio_allocation/economics/portfolio_metrics.csv)
+- [Walk-Forward Selections](docs/research/portfolio_allocation/economics/walk_forward_selections.csv)
+- [Primary Hypothesis Tests](docs/research/portfolio_allocation/statistics/primary_hypothesis_tests.csv)
+- [Temporal Stability](docs/research/portfolio_allocation/statistics/leave_one_fold_out.csv)
+- [Research Charts](docs/research/portfolio_allocation/charts/)
+- [Archive Integrity](docs/research/portfolio_allocation/SHA256SUMS.txt)
+
+---
+
 ## Repository Structure
 
 ```text
@@ -591,7 +690,8 @@ atr-quant-ml/
 │       ├── data_integrity/
 │       ├── statistical_robustness/
 │       ├── signal_optimization/
-│       └── market_regimes/
+│       ├── market_regimes/
+│       └── portfolio_allocation/
 ├── examples/
 ├── notebooks/
 ├── scripts/
@@ -625,15 +725,15 @@ methodological decisions and reproducible visualizations.
 | 010 | Statistical Robustness and Block Bootstrap | Completed |
 | 011 | Turnover Reduction and Signal Hysteresis | Completed |
 | 012 | Market Regime Analysis | Completed |
-| 013 | Walk-Forward Portfolio Allocation | Planned |
+| 013 | Walk-Forward Portfolio Allocation | Completed |
 | 014 | Independent Final Holdout Validation | Planned |
 | 015 | Research API and Integration | Planned |
 
-The next research stage will investigate chronological
-walk-forward portfolio allocation.
+The next research stage is BUILD 014 - Independent
+Final Holdout Validation.
 
-Parameter selection must remain chronological and must
-not access the reserved final holdout.
+The evaluation protocol and strategy parameters must
+be frozen before accessing the reserved final holdout.
 
 ## Research Reproducibility
 
@@ -653,11 +753,14 @@ The framework emphasizes:
 
 | Quality indicator | Result |
 |---|---|
-| Automated tests | 1113 passed |
+| Automated tests | 1159 passed |
 | Dependency validation | Passed |
 | EXP005 bootstrap configurations | 6/6 |
 | EXP005 archived research charts | 24 |
 | EXP005 archive checksums | 41/41 |
+| EXP006 bootstrap configurations | 6/6 |
+| EXP006 archived research charts | 12 |
+| EXP006 archive checksums | 36/36 |
 | Final holdout | Reserved |
 
 Reference research environment: NucBox M7, Windows,

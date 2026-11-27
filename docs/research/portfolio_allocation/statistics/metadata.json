@@ -1,0 +1,86 @@
+{
+  "experiment": "EXP006",
+  "build": "013",
+  "observations": 6824,
+  "portfolios": 10,
+  "bootstrap_trajectories": 300000,
+  "statistical_evaluations": 162,
+  "primary_hypotheses": 27,
+  "settings": {
+    "seed": 42,
+    "replications": 50000,
+    "confidence_level": 0.95,
+    "significance_level": 0.05,
+    "periods_per_year": 252,
+    "methods": [
+      "moving",
+      "stationary"
+    ],
+    "block_sizes": [
+      21,
+      63,
+      126
+    ],
+    "primary_method": "stationary",
+    "primary_block_size": 63,
+    "multiple_testing": "holm",
+    "invalid_replication_policy": "strict"
+  },
+  "research": {
+    "inference_scope": "exploratory",
+    "independent_confirmation": false,
+    "final_holdout_used": false,
+    "model_retraining": false,
+    "strategy_recalculation": false,
+    "portfolio_optimization": false,
+    "protocol_defined_after_economic_results": true
+  },
+  "formal_historical_inference_executed": true,
+  "input_sha256": {
+    "historical_sources": {
+      "artifacts/signal_optimization/EXP004/research_dataset.csv": "d28f5d31e19704db06f84c91b18e80b766b13f9badc75b4ad35c11ae5904b2e1",
+      "artifacts/lstm_sp500_exp003/fold_1_predictions.csv": "d76ae14a38266963045001d6b9756fe58ca0a157ad14f820d6104d8d5b723d48",
+      "artifacts/lstm_sp500_exp003/fold_2_predictions.csv": "92e44681e36b21a5a762bbf07b3f93e45439e42b9b4cb90045a5f0947c196a3b",
+      "artifacts/lstm_sp500_exp003/fold_3_predictions.csv": "d7090cf74df9991333f9c375148353820dc7ae646c2855d977b67845066bb3d3",
+      "artifacts/lstm_sp500_exp003/fold_4_predictions.csv": "c956facf55433c0425e91e395517095d0b28745ed41bda20262ba89c4f353409",
+      "artifacts/lstm_sp500_exp003/fold_5_predictions.csv": "4396c50f2e174683d428b65fefd3b873aaf181a1082deecaf191f477faa15f61",
+      "artifacts/signal_benchmarks/EXP004/benchmark_deltas.csv": "d82b47da70881e7ac5b31b997ec9a84141a177acdf42b6ff0edb089a6aae0961",
+      "artifacts/signal_benchmarks/EXP004/buy_and_hold_daily.csv": "3e06ebe771a2b931037d34547c6bd440cdb7883e235e2e43a09e87f78c7b5b1b",
+      "artifacts/signal_benchmarks/EXP004/ex_ante_allocations.csv": "5f023f514bf8706b0b7e7ba39e676cd17c01b1446ca4868bb1b495d6f8002f38",
+      "artifacts/signal_benchmarks/EXP004/exp003_baseline_daily.csv": "79da77bf97725512693ee57c03c26012218785582e5d1701bcc78661328f4b0f",
+      "artifacts/signal_benchmarks/EXP004/exp004_daily.csv": "2265e203d8d0114a6b11b15f2eab33556c1187a9a8afb30b1c9609180d62f27b",
+      "artifacts/signal_benchmarks/EXP004/exposure_matched_daily.csv": "1ff352af70ec359427a98858181b5c6da6d3fcc435bfebd889bb111f65057537",
+      "artifacts/signal_benchmarks/EXP004/paired_daily_returns.csv": "9d3a984e879b416fbcfc8c2f7885d3f73bb91173a79a6ad867f2123b716d4478",
+      "artifacts/signal_benchmarks/EXP004/passive_25_daily.csv": "f942baca00e94c48d3503d856e91ea28fa76a5cd7e103ebdc06fdce225430c7c",
+      "artifacts/signal_benchmarks/EXP004/passive_50_daily.csv": "b44f453a3acc2a966ed0ff816af39808b52612dcd62ddb00639bd23c72da95ae",
+      "artifacts/signal_benchmarks/EXP004/passive_75_daily.csv": "431270dc4f512cb1355d13f5e6fe4be9a6e4a7573da25fe6430c30ffe3b51878",
+      "artifacts/signal_benchmarks/EXP004/performance_summary.csv": "b635136876f484aa4e82fd17fcfa3161946899eb1c4a732e42084013934f8172",
+      "artifacts/signal_benchmarks/EXP004/research_metadata.json": "3ac32f543b078f545cbaca0811c83d1a6af5fd8ed0b0e0691f5249d2a543daee",
+      "artifacts/signal_benchmarks/EXP004/volatility_matched_daily.csv": "66bf595b8d685bd125a408119552ca2de4db25f5b572adf3b2646148d57564d9",
+      "artifacts/signal_benchmarks/EXP004/walk_forward_ex_ante_daily.csv": "8cefeb817ed0cfb39b9c21c920ee3e72f3fde4568496a57e0d16fcabe1a6e0ba"
+    },
+    "economic_protocol": {
+      "docs/protocols/EXP006_research_protocol.md": "2ea3409e5e5959e0255b303045a1bb8c5b571fa7be9b6fb0e2dafca7255b498d",
+      "configs/portfolio_allocation_exp006.yaml": "e53ff55a51eba0b648c0fb54c42576246323bdba0631695c1fb19f6379f18fe8",
+      "src/atr_quant_ml/backtesting/risk_allocation.py": "278389c20655f39099aea4855abf29a1f8345e0938d8e133a663e2fbc3d331e4",
+      "src/atr_quant_ml/backtesting/portfolio_allocation.py": "82a27630b702cedc30dcdc5b888aa5d22f0261f6962dd000cf90992a02580d3d",
+      "scripts/run_portfolio_allocation_exp006.py": "076c0823a33cf18bc2c250cc6f2c768971a7c8b217fa20bf7605573d43edaed0"
+    },
+    "economic_archive": {
+      "artifacts/portfolio_allocation/EXP006/calibration_scores.csv": "4ac0283d20e3fb9a1284af3e1051c24f496965a52e57b3e0154c077be3613f0a",
+      "artifacts/portfolio_allocation/EXP006/candidate_allocations.csv": "1e91a15c9d6f7240a034a0a1a066251bfd1cdc5bd464e64d90de1c7f2ca22a28",
+      "artifacts/portfolio_allocation/EXP006/daily_portfolios.csv": "17741139136f450da8129c23e04876203f5a5dd4604a7e0afce8d8f64e1eba0e",
+      "artifacts/portfolio_allocation/EXP006/metadata.json": "d55ec9b38c8faa60f695d3f3ee4702c518ec7576f3a9e39c5f3f450f7a010feb",
+      "artifacts/portfolio_allocation/EXP006/portfolio_metrics.csv": "c69df1a3705d4c05e11a31a75e244a89a17f32e9edcc61c2e40d765fd7c4ee3e",
+      "artifacts/portfolio_allocation/EXP006/walk_forward_selections.csv": "0ebea91ac393dfc6bc6aeca434ccfdf29c96ef7cf7ab1720a2144ef0a89386a6"
+    },
+    "statistical_protocol": {
+      "configs/portfolio_statistics_exp006.yaml": "0eec5d148f2b4ad3d99c26b8666ca0f2a328204d8dc6da69940c8adde9fbe6b6",
+      "src/atr_quant_ml/risk/portfolio_inference.py": "d14810142f062cbef3195ebfc5436f9e6d60baf7a7392c9fcba62b5f04c86d8d",
+      "tests/test_portfolio_inference.py": "c93b6bab0d2c77f546148b7205e036f1beff112d8abb2f42af8203a91bd5a36c",
+      "scripts/run_portfolio_statistics_exp006.py": "7efb83793e3f7f30ff8aae7d93dc5f79b7703aaca5cc9cf37c6dc4b68079b3cb",
+      "docs/protocols/EXP006_statistical_protocol.md": "04c7548b569720082d369aed3ce22023aa35d5e3c2c7b37c6d2c6d2102eb2e05"
+    }
+  },
+  "elapsed_seconds": 640.9796331999969
+}

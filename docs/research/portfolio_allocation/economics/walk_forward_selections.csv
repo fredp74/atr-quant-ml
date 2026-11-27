@@ -1,0 +1,5 @@
+validation_fold,selected_candidate_id,fallback,calibration_start,calibration_end,calibration_observations,validation_start,validation_end,validation_observations,excluded_returns,candidate_count,eligible_count
+2,A01_s1,False,1993-02-01,1995-01-31,506,1995-02-03,2001-11-09,1706,2,21,17
+3,A04_moderate,False,1993-02-01,2001-11-07,2212,2001-11-12,2008-08-21,1706,2,21,18
+4,A04_balanced,False,1993-02-01,2008-08-19,3918,2008-08-22,2015-06-03,1706,2,21,19
+5,A04_conservative,False,1993-02-01,2015-06-01,5624,2015-06-04,2022-03-11,1706,2,21,19

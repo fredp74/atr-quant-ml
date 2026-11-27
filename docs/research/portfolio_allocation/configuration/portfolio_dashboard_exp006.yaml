@@ -1,0 +1,44 @@
+project:
+  name: ATR Quant ML
+  organization: AlgoTradingResearch
+  build: "013"
+  experiment: EXP006
+
+research:
+  inference_scope: exploratory
+  independent_confirmation: false
+  final_holdout_used: false
+  model_retraining: false
+  strategy_recalculation: false
+  portfolio_optimization: false
+  bootstrap_reexecution: false
+
+rendering:
+  backend: Agg
+  format: png
+  dpi: 300
+  language: en
+  font_family: DejaVu Sans
+  figure_width: 16
+  figure_height: 9
+
+theme:
+  navy: "#0B1729"
+  panel: "#13243A"
+  cyan: "#22D3EE"
+  orange: "#F59E0B"
+  green: "#34D399"
+  red: "#FB7185"
+  white: "#F1F5F9"
+  muted: "#94A3B8"
+  grid: "#30445C"
+
+branding:
+  footer: "ATR QUANT ML | EXP006 | ALGOTRADINGRESEARCH.COM"
+  website: "https://algotradingresearch.com"
+  research_notice: "Exploratory research - Not independently validated"
+
+artifacts:
+  dashboard_directory: artifacts/portfolio_allocation/EXP006/dashboard
+  expected_charts: 12
+  overwrite: false
