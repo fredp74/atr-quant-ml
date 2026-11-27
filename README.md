@@ -544,7 +544,7 @@ methodological decisions and reproducible visualizations.
 | 001-008 | Core ML, LSTM, backtesting and benchmarks | Completed |
 | 009 | Transaction Cost Sensitivity | Completed |
 | 010 | Statistical Robustness and Block Bootstrap | Completed |
-| 011 | Turnover Reduction and Signal Hysteresis | Planned |
+| 011 | Turnover Reduction and Signal Hysteresis | Completed |
 | 012 | Market Regime Analysis | Planned |
 | 013 | Walk-Forward Portfolio Allocation | Planned |
 | 014 | Independent Final Holdout Validation | Planned |
