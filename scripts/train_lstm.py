@@ -12,7 +12,10 @@ import yaml
 
 from atr_quant_ml.data import download_ohlcv
 from atr_quant_ml.data.targets import build_targets
-from atr_quant_ml.features import build_features
+from atr_quant_ml.features import (
+    build_features,
+    build_stationary_features,
+)
 from atr_quant_ml.models.logistic import build_logistic_model
 from atr_quant_ml.models.persistence import save_model
 from atr_quant_ml.training import LSTMTrainer
@@ -61,7 +64,26 @@ def main():
 
     raw = download_ohlcv(**cfg["data"])
 
-    features = build_features(raw)
+    feature_cfg = cfg.get("features", {})
+    feature_method = feature_cfg.get("method", "stanford")
+
+    if feature_method == "stanford":
+        features = build_features(raw)
+
+    elif feature_method == "stationary":
+        features = build_stationary_features(
+            raw,
+            volume_reference=feature_cfg.get(
+                "volume_reference", 400
+            ),
+        )
+
+    else:
+        raise ValueError(
+            f"Unknown feature method: {feature_method}"
+        )
+
+    print("Feature method:", feature_method)
 
     targets = build_targets(
         raw,
@@ -277,6 +299,8 @@ def main():
                 "symbol": cfg["data"]["symbol"],
                 "horizon": cfg["target"]["horizon"],
                 "features": columns,
+                "feature_method": feature_method,
+                "feature_config": feature_cfg,
                 "data_end": cfg["data"]["end"],
                 "test_start": str(index[test_idx[0]]),
             },
