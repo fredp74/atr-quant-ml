@@ -1,0 +1,31 @@
+project:
+  name: ATR Quant ML
+  seed: 42
+data:
+  symbol: ^GSPC
+  start: '1980-01-01'
+  interval: 1d
+  end: '2026-11-27'
+target:
+  horizon: 21
+model:
+  hidden_size: 16
+  num_layers: 1
+  dropout: 0.0
+  sequence_length: 30
+training:
+  device: cpu
+  epochs: 30
+  batch_size: 128
+  learning_rate: 0.0003
+  patience: 5
+  cpu_threads: 4
+validation:
+  n_splits: 5
+  test_size: 0.1
+  inner_validation_size: 0.15
+artifacts:
+  directory: artifacts/lstm_sp500_exp003
+features:
+  method: stationary
+  volume_reference: 400

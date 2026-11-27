@@ -1,6 +1,7 @@
 """ATR Quant ML - Research Experiment Comparison."""
 
 from pathlib import Path
+import re
 
 import pandas as pd
 
@@ -18,10 +19,18 @@ def main():
     for file in files:
         frame = pd.read_csv(file)
 
+        folder = file.parent.name
+
+        match = re.search(
+            r"_exp(\d+)$", folder
+        )
+
         experiment = (
             "EXP001"
-            if file.parent.name == "lstm_sp500"
-            else file.parent.name
+            if folder == "lstm_sp500"
+            else f"EXP{match.group(1)}"
+            if match
+            else folder
         )
 
         frame.insert(0, "experiment", experiment)
